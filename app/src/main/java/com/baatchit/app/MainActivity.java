@@ -133,13 +133,26 @@ public class MainActivity extends Activity {
         Intent i = new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
         PendingIntent pi = PendingIntent.getActivity(this, 0, i, PendingIntent.FLAG_IMMUTABLE);
         NotificationCompat.Builder nb = new NotificationCompat.Builder(this, ch)
-                .setSmallIcon(R.drawable.ic_launcher)
+                .setSmallIcon(R.drawable.ic_notif)
                 .setContentTitle(title).setContentText(text)
                 .setAutoCancel(true).setContentIntent(pi)
                 .setPriority(NotificationCompat.PRIORITY_HIGH);
         try { ((NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).notify(id, nb.build()); }
         catch (Exception ignored) {}
     }
+
+    private final android.os.Handler handler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable autoStop = this::stopRingNow;
+
+    void stopRingNow() {
+        handler.removeCallbacks(autoStop);
+        Vibrator v = (Vibrator) getSystemService(VIBRATOR_SERVICE);
+        if (v != null) v.cancel();
+        ((NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).cancel(7);
+    }
+
+    @Override
+    protected void onDestroy() { stopRingNow(); super.onDestroy(); }
 
     class Bridge {
         @JavascriptInterface public void notify(String title, String text) {
@@ -150,23 +163,21 @@ public class MainActivity extends Activity {
             Vibrator v = (Vibrator) getSystemService(VIBRATOR_SERVICE);
             if (v != null && Build.VERSION.SDK_INT >= 26)
                 v.vibrate(VibrationEffect.createWaveform(new long[]{0, 600, 600}, 0));
+            handler.removeCallbacks(autoStop);
+            handler.postDelayed(autoStop, 45000);
         }
-        @JavascriptInterface public void stopRing() {
-            Vibrator v = (Vibrator) getSystemService(VIBRATOR_SERVICE);
-            if (v != null) v.cancel();
-            ((NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).cancel(7);
-        }
+        @JavascriptInterface public void stopRing() { stopRingNow(); }
         @JavascriptInterface public void speaker(boolean on) {
             AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
             am.setMode(AudioManager.MODE_IN_COMMUNICATION);
             am.setSpeakerphoneOn(on);
         }
         @JavascriptInterface public void copy(String t) {
-            ((ClipboardManager) getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("Baatchit", t));
+            ((ClipboardManager) getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("Baatein", t));
         }
         @JavascriptInterface public void share(String t) {
             Intent i = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, t);
-            startActivity(Intent.createChooser(i, "Share Baatchit ID"));
+            startActivity(Intent.createChooser(i, "Share Baatein ID"));
         }
     }
 }

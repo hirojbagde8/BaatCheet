@@ -1,4 +1,4 @@
-name: Build Baatchit APK
+name: Build Baatein APK
 on:
   push:
   workflow_dispatch:
@@ -14,11 +14,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
       - run: gradle assembleRelease --no-daemon
-      - run: cp app/build/outputs/apk/release/app-release.apk Baatchit.apk
+      - run: cp app/build/outputs/apk/release/app-release.apk Baatein.apk
       - uses: actions/upload-artifact@v4
-        with: { name: Baatchit-APK, path: Baatchit.apk }
+        with: { name: Baatein-APK, path: Baatein.apk }
       - name: Publish APK as a release
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           gh release delete baatchit-latest --yes --cleanup-tag || true
-          gh release create baatchit-latest Baatchit.apk --target "$GITHUB_SHA" --title "Baatchit (latest)" --notes "Download Baatchit.apk below and install it on your Android phone."
+          gh release delete baatein-latest --yes --cleanup-tag || true
+          gh release create baatein-latest Baatein.apk --target "$GITHUB_SHA" --title "Baatein (latest)" --notes "Download Baatein.apk below and install it on your Android phone."

@@ -1,13 +1,13 @@
-# Baatchit 💬
+# Baatein 💬
 
 A peer-to-peer chat app for Android with chats, groups, voice and video calls, stories, view-once snaps and disappearing messages.
 
 ## Get the APK (free, about 5 minutes, works from your phone)
-1. Create a free account on https://github.com and make a **new repository** named `Baatchit`.
+1. Create a free account on https://github.com and make a **new repository** named `Baatein`.
 2. Click **Add file → Upload files**, then upload everything from this zip (keep the folders, including `.github`).
-3. Open the **Actions** tab. The "Build Baatchit APK" job starts by itself (or click **Run workflow**).
-4. When it shows a green tick (about 4 minutes), open the run and download **Baatchit-APK** under *Artifacts*.
-5. Unzip it to get `Baatchit.apk`, then install it (allow "Install unknown apps" when asked).
+3. Open the **Actions** tab. The "Build Baatein APK" job starts by itself (or click **Run workflow**).
+4. When it shows a green tick (about 4 minutes), open the run and download **Baatein-APK** under *Artifacts*.
+5. Unzip it to get `Baatein.apk`, then install it (allow "Install unknown apps" when asked).
 
 **With Android Studio instead:** open this folder, wait for it to sync, then choose **Build → Build APK(s)**.
 
@@ -25,7 +25,7 @@ A peer-to-peer chat app for Android with chats, groups, voice and video calls, s
 - Notifications and vibration for incoming calls
 
 ## How it works
-Each user gets a Baatchit ID (like `bc-ab12cd`). To start chatting, share your ID with a friend and add theirs.
+Each user gets a Baatein ID (like `bc-ab12cd`). To start chatting, share your ID with a friend and add theirs.
 Everything goes **directly phone to phone** (WebRTC, encrypted in transit). Chats are saved only on your phone, never on a server.
 A free public PeerJS server is used only to help phones find each other.
 

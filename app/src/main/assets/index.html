@@ -3,127 +3,190 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1b1446">
-<title>Baatchit</title>
+<meta name="theme-color" content="#0a0720">
+<title>Baatein</title>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
-:root{--bg:#0f0c24;--panel:#1b1446;--card:#241c5a;--line:#2f2670;--text:#f1eefe;--muted:#a59fd0;--accent:#ff7a45;--accent2:#22d3a6;--me:#3a2d96;--them:#241c5a;--read:#4fc3ff}
-body.light{--bg:#f6f4ff;--panel:#ffffff;--card:#ffffff;--line:#e4e0f7;--text:#1d1840;--muted:#6f6996;--me:#ffe2d4;--them:#ffffff}
+:root{--bg:#0a0720;--panel:rgba(22,14,58,.82);--card:#1a1245;--line:rgba(255,255,255,.08);--text:#f6f2ff;--muted:#a49cd6;--accent:#ff3ea5;--accent2:#22e1ff;--violet:#8b3dff;--grad:linear-gradient(120deg,#ff3ea5 0%,#a43dff 50%,#22e1ff 100%);--me:linear-gradient(135deg,#ff3ea5,#8b3dff);--them:#1d1550;--read:#22e1ff;--glow:0 8px 28px rgba(255,62,165,.35)}
+body.light{--bg:#f5f2ff;--panel:rgba(255,255,255,.88);--card:#fff;--line:rgba(30,10,80,.09);--text:#1b1240;--muted:#7166a6;--them:#ffffff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+body::before{content:"";position:fixed;inset:-20%;background:radial-gradient(40% 35% at 0% 0%,rgba(255,62,165,.22),transparent 70%),radial-gradient(40% 35% at 100% 100%,rgba(34,225,255,.18),transparent 70%),radial-gradient(30% 30% at 90% 10%,rgba(139,61,255,.18),transparent 70%);pointer-events:none;z-index:0}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-input,textarea{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;outline:none;width:100%}
-.screen{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg)}
+input,textarea{font:inherit;color:var(--text);background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:13px 16px;outline:none;width:100%;transition:border .2s}
+input:focus,textarea:focus{border-color:var(--accent)}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;z-index:1;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
 .hidden{display:none!important}
-header{background:var(--panel);padding:14px 16px calc(10px);display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);min-height:60px}
-header h1{margin:0;font-size:22px;letter-spacing:.5px;flex:1}
-header h1 span{color:var(--accent)}
-.ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px}
-.ib:active{background:var(--line)}
-.tabs{display:flex;background:var(--panel);border-bottom:1px solid var(--line)}
-.tabs button{flex:1;padding:12px 0;color:var(--muted);font-weight:600;border-bottom:3px solid transparent}
-.tabs button.on{color:var(--accent);border-color:var(--accent)}
-.list{flex:1;overflow-y:auto}
-.row{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
-.row:active{background:var(--card)}
-.av{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:19px;color:#fff;position:relative}
-.av .dot{position:absolute;right:1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:var(--accent2);border:2px solid var(--bg)}
+header{background:var(--panel);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:12px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);min-height:64px;position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:10px;flex:1}
+.brand img{width:38px;height:38px;border-radius:12px;box-shadow:var(--glow)}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand b{font-size:26px;font-weight:800;letter-spacing:-.5px;font-style:italic}
+.ib{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:19px;transition:transform .15s,background .15s}
+.ib:active{background:var(--line);transform:scale(.9)}
+.pill{font-size:11px;padding:3px 9px;border-radius:20px;background:var(--line);color:var(--muted);display:flex;align-items:center;gap:5px}
+.pill.on{color:#22e1a6}.pill.on::before{content:"";width:7px;height:7px;border-radius:50%;background:#22e1a6;box-shadow:0 0 8px #22e1a6}
+.list{flex:1;overflow-y:auto;padding:6px 8px 110px;position:relative;z-index:1}
+.row{display:flex;gap:13px;align-items:center;padding:11px 12px;border-radius:20px;margin:3px 0;transition:background .15s,transform .15s;animation:fadeIn .3s ease both}
+.row:active{background:var(--card);transform:scale(.98)}
+.av{width:52px;height:52px;border-radius:19px;flex:none;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;position:relative;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.av .dot{position:absolute;right:-2px;bottom:-2px;width:14px;height:14px;border-radius:50%;background:#22e1a6;border:3px solid var(--bg);box-shadow:0 0 8px #22e1a6}
 .grow{flex:1;min-width:0}
-.t1{font-weight:600;display:flex;justify-content:space-between;gap:8px}
-.t1 small{color:var(--muted);font-weight:400;font-size:12px}
-.t2{color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;justify-content:space-between;gap:8px}
-.badge{background:var(--accent);color:#fff;border-radius:12px;font-size:12px;padding:1px 8px;font-weight:700}
-.fab{position:absolute;right:18px;bottom:22px;width:58px;height:58px;border-radius:18px;background:var(--accent);color:#fff;font-size:26px;box-shadow:0 6px 20px #0006;display:grid;place-items:center}
-.empty{color:var(--muted);text-align:center;padding:50px 30px;line-height:1.6}
+.t1{font-weight:700;display:flex;justify-content:space-between;gap:8px;font-size:15.5px}
+.t1 small{color:var(--muted);font-weight:500;font-size:11.5px}
+.t2{color:var(--muted);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;justify-content:space-between;gap:8px;margin-top:2px}
+.badge{background:var(--grad);color:#fff;border-radius:12px;font-size:11.5px;padding:2px 8px;font-weight:800;box-shadow:var(--glow);animation:pop .3s}
+.fab{position:absolute;right:18px;bottom:104px;width:56px;height:56px;border-radius:20px;background:var(--grad);color:#fff;font-size:24px;box-shadow:var(--glow);display:grid;place-items:center;z-index:3;transition:transform .15s}
+.fab:active{transform:scale(.9) rotate(90deg)}
+.empty{color:var(--muted);text-align:center;padding:60px 30px;line-height:1.7}
+.empty .big{font-size:56px;display:block;margin-bottom:10px;animation:pop .5s}
+.sect{font-size:11.5px;font-weight:800;letter-spacing:1.5px;color:var(--muted);padding:14px 14px 4px}
+/* bottom nav */
+.nav{position:absolute;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));height:72px;background:var(--panel);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:26px;display:flex;align-items:center;justify-content:space-around;z-index:4;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:700;color:var(--muted);padding:6px 8px;border-radius:16px;transition:color .2s,transform .15s;width:62px}
+.nav button i{font-style:normal;font-size:21px;filter:grayscale(1) opacity(.7);transition:filter .2s,transform .2s}
+.nav button.on{color:var(--text)}.nav button.on i{filter:none;transform:translateY(-2px) scale(1.12)}
+.nav button.on::after{content:"";width:18px;height:3px;border-radius:3px;background:var(--grad);margin-top:1px}
+.nav .snap{width:64px;height:64px;border-radius:50%;background:var(--grad);margin-top:-34px;box-shadow:0 0 0 5px var(--bg),var(--glow);display:grid;place-items:center;font-size:26px;color:#fff;padding:0}
+.nav .snap::after{display:none}
+.nav .snap:active{transform:scale(.9)}
 /* chat */
-#msgs{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:4px;background:var(--wall,var(--bg))}
-.m{max-width:80%;padding:8px 10px 6px;border-radius:16px;position:relative;word-wrap:break-word;line-height:1.35;font-size:15px}
-.m.me{align-self:flex-end;background:var(--me);border-bottom-right-radius:4px}
-.m.them{align-self:flex-start;background:var(--them);border-bottom-left-radius:4px;border:1px solid var(--line)}
-.m .meta{font-size:11px;color:var(--muted);text-align:right;margin-top:3px;display:flex;gap:4px;justify-content:flex-end;align-items:center}
-.m .who{font-size:12px;font-weight:700;color:var(--accent);margin-bottom:2px}
-.m img{max-width:240px;width:100%;border-radius:10px;display:block}
+#msgs{flex:1;overflow-y:auto;padding:14px 10px;display:flex;flex-direction:column;gap:5px;background:var(--wall,transparent);position:relative;z-index:1}
+.m{max-width:80%;padding:9px 12px 6px;border-radius:22px;position:relative;word-wrap:break-word;line-height:1.38;font-size:15px;animation:pop .22s ease}
+.m.me{align-self:flex-end;background:var(--me);color:#fff;border-bottom-right-radius:6px;box-shadow:0 4px 16px rgba(164,61,255,.3)}
+.m.them{align-self:flex-start;background:var(--them);border-bottom-left-radius:6px;border:1px solid var(--line)}
+.m .meta{font-size:10.5px;opacity:.75;text-align:right;margin-top:3px;display:flex;gap:4px;justify-content:flex-end;align-items:center}
+.m .who{font-size:12px;font-weight:800;margin-bottom:2px}
+.m img{max-width:240px;width:100%;border-radius:16px;display:block}
 .m audio{width:220px;height:40px}
-.m.del{font-style:italic;color:var(--muted)}
-.tick.r{color:var(--read)}
-.once{display:flex;gap:8px;align-items:center;padding:6px 4px;font-weight:600;color:var(--accent)}
-.reply{border-left:3px solid var(--accent);padding:4px 8px;margin-bottom:4px;font-size:13px;color:var(--muted);background:#0002;border-radius:6px}
-.day{align-self:center;background:var(--card);color:var(--muted);font-size:12px;padding:4px 12px;border-radius:10px;margin:8px 0}
-.composer{display:flex;gap:6px;padding:8px;background:var(--panel);align-items:flex-end;border-top:1px solid var(--line);padding-bottom:max(8px,env(safe-area-inset-bottom))}
-.composer textarea{resize:none;max-height:120px;border-radius:22px;padding:10px 14px}
-.send{width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;font-size:20px;flex:none;display:grid;place-items:center}
-.opts{display:flex;gap:6px;padding:6px 10px;background:var(--panel);font-size:13px;color:var(--muted);align-items:center;flex-wrap:wrap}
-.chip{border:1px solid var(--line);padding:4px 10px;border-radius:14px}
-.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-#replyBar{padding:6px 12px;background:var(--panel);border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
-.sub{font-size:12px;color:var(--muted);font-weight:400}
+.m.del{font-style:italic;opacity:.7}
+.tick.r{color:#7ff3ff;text-shadow:0 0 6px #22e1ff}
+.once{display:flex;gap:8px;align-items:center;padding:8px 6px;font-weight:700}
+.snapbox{display:flex;align-items:center;gap:10px;padding:6px 4px;font-weight:700}
+.snapbox .sq{width:30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;color:#fff;box-shadow:var(--glow)}
+.snapbox.opened .sq{background:none;border:2.5px solid var(--muted)}
+.reply{border-left:3px solid var(--accent2);padding:5px 9px;margin-bottom:5px;font-size:13px;background:rgba(0,0,0,.18);border-radius:10px}
+.day{align-self:center;background:var(--card);color:var(--muted);font-size:11.5px;font-weight:700;padding:5px 14px;border-radius:20px;margin:10px 0;border:1px solid var(--line)}
+.composer{display:flex;gap:6px;padding:8px 10px;background:var(--panel);backdrop-filter:blur(18px);align-items:flex-end;border-top:1px solid var(--line);padding-bottom:max(10px,env(safe-area-inset-bottom));z-index:2}
+.composer textarea{resize:none;max-height:120px;border-radius:24px;padding:11px 16px}
+.send{width:48px;height:48px;border-radius:50%;background:var(--grad);color:#fff;font-size:20px;flex:none;display:grid;place-items:center;box-shadow:var(--glow);transition:transform .15s}
+.send:active{transform:scale(.88)}
+.opts{display:flex;gap:6px;padding:7px 12px;background:var(--panel);font-size:12.5px;color:var(--muted);align-items:center;flex-wrap:wrap;z-index:2}
+.chip{border:1.5px solid var(--line);padding:5px 12px;border-radius:20px;font-weight:600;transition:all .2s}
+.chip.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:var(--glow)}
+#replyBar{padding:8px 14px;background:var(--panel);border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);z-index:2}
+.sub{font-size:12px;color:var(--muted);font-weight:500}
 /* sheet */
-.sheet{position:absolute;inset:0;background:#0009;display:flex;align-items:flex-end;z-index:50}
-.sheet .box{background:var(--panel);width:100%;border-radius:22px 22px 0 0;padding:20px;max-height:85%;overflow-y:auto}
-.sheet h3{margin:0 0 14px}
-.btn{background:var(--accent);color:#fff;border-radius:14px;padding:13px;width:100%;font-weight:700;margin-top:10px}
-.btn.alt{background:var(--card);color:var(--text);border:1px solid var(--line)}
-.menu button{display:block;width:100%;text-align:left;padding:14px 6px;border-bottom:1px solid var(--line)}
+.sheet{position:absolute;inset:0;background:rgba(5,2,20,.65);backdrop-filter:blur(4px);display:flex;align-items:flex-end;z-index:50;animation:fadeIn .2s}
+.sheet .box{background:var(--card);width:100%;border-radius:30px 30px 0 0;padding:14px 20px 26px;max-height:88%;overflow-y:auto;border-top:1px solid var(--line);animation:up .28s cubic-bezier(.2,.9,.3,1.2)}
+.sheet .box::before{content:"";display:block;width:44px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 14px}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.sheet h3{margin:0 0 14px;font-size:20px;font-weight:800}
+.btn{background:var(--grad);color:#fff;border-radius:18px;padding:14px;width:100%;font-weight:800;margin-top:10px;box-shadow:var(--glow);transition:transform .15s;font-size:15px}
+.btn:active{transform:scale(.97)}
+.btn.alt{background:var(--bg);color:var(--text);border:1.5px solid var(--line);box-shadow:none}
+.menu button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:14px 8px;border-radius:14px;font-weight:600}
+.menu button:active{background:var(--line)}
 /* stories */
-.ring{padding:3px;border-radius:50%;background:conic-gradient(var(--accent),var(--accent2),var(--accent))}
+.ring{padding:3px;border-radius:24px;background:var(--grad);animation:pop .4s}
 .ring.seen{background:var(--line)}
-.ring .av{border:3px solid var(--bg);width:52px;height:52px}
+.ring .av{border:3px solid var(--bg);width:54px;height:54px}
+.storyStrip{display:flex;gap:14px;overflow-x:auto;padding:12px 10px 6px}
+.storyStrip .st{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;font-weight:600;width:66px;flex:none;text-align:center}
+.storyStrip .st span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
 #storyView{position:absolute;inset:0;background:#000;z-index:60;display:flex;flex-direction:column}
-#storyView .bar{height:3px;background:#fff4;margin:10px 10px 0;border-radius:2px;overflow:hidden}
+#storyView .bar{height:3px;background:rgba(255,255,255,.3);margin:12px 12px 0;border-radius:2px;overflow:hidden}
 #storyView .bar i{display:block;height:100%;background:#fff;width:0}
-#storyBody{flex:1;display:grid;place-items:center;color:#fff;font-size:28px;font-weight:700;text-align:center;padding:30px}
-#storyBody img{max-width:100%;max-height:80vh}
+#storyBody{flex:1;display:grid;place-items:center;color:#fff;font-size:30px;font-weight:800;text-align:center;padding:30px}
+#storyBody img{max-width:100%;max-height:80vh;border-radius:14px}
+/* camera */
+#cam{position:absolute;inset:0;background:#000;z-index:65;display:flex;flex-direction:column}
+#camV,#camShot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#camV.mirror{transform:scaleX(-1)}
+.camTop{position:relative;z-index:2;display:flex;justify-content:space-between;padding:16px}
+.camTop .ib{background:rgba(0,0,0,.35);color:#fff;backdrop-filter:blur(8px)}
+.camBot{position:absolute;bottom:40px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:40px;z-index:2}
+.shutter{width:84px;height:84px;border-radius:50%;border:6px solid #fff;background:rgba(255,255,255,.15);box-shadow:0 0 30px rgba(255,62,165,.6);transition:transform .1s}
+.shutter:active{transform:scale(.88);background:var(--grad)}
+.camAct{position:absolute;bottom:34px;left:16px;right:16px;display:flex;gap:10px;z-index:2}
+.camAct button{flex:1;padding:15px;border-radius:20px;font-weight:800;color:#fff;background:rgba(0,0,0,.45);backdrop-filter:blur(10px)}
+.camAct button.go{background:var(--grad);box-shadow:var(--glow)}
+#camCap{position:absolute;left:16px;right:16px;bottom:110px;z-index:2;background:rgba(0,0,0,.45);color:#fff;border:0;text-align:center;font-weight:700}
 /* call */
-#callView{position:absolute;inset:0;z-index:70;background:radial-gradient(circle at 50% 30%,#3a2d96,#0f0c24);color:#fff;display:flex;flex-direction:column;align-items:center}
+#callView{position:absolute;inset:0;z-index:70;background:radial-gradient(circle at 50% 25%,#5a1d9e,#0a0720 70%);color:#fff;display:flex;flex-direction:column;align-items:center}
 #remoteV{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
-#localV{position:absolute;right:14px;top:14px;width:110px;height:160px;object-fit:cover;border-radius:14px;border:2px solid #fff4;background:#222;z-index:2}
-.callInfo{z-index:2;margin-top:18vh;text-align:center}
-.callInfo .av{width:110px;height:110px;font-size:44px;margin:0 auto 16px}
-.callInfo h2{margin:0}
-.callBtns{z-index:2;position:absolute;bottom:50px;display:flex;gap:20px}
-.cb{width:62px;height:62px;border-radius:50%;background:#fff3;font-size:24px;display:grid;place-items:center;color:#fff}
-.cb.red{background:#e5484d}.cb.green{background:#22c55e}.cb.off{background:#fff;color:#000}
-/* onboarding */
+#localV{position:absolute;right:14px;top:14px;width:110px;height:160px;object-fit:cover;border-radius:20px;border:2px solid rgba(255,255,255,.3);background:#222;z-index:2;transform:scaleX(-1)}
+.callInfo{z-index:2;margin-top:16vh;text-align:center}
+.callInfo .av{width:120px;height:120px;font-size:46px;margin:0 auto 18px;border-radius:40px;box-shadow:0 0 0 8px rgba(255,255,255,.08),0 0 0 18px rgba(255,255,255,.04),var(--glow);animation:pulseRing 1.6s infinite}
+@keyframes pulseRing{50%{box-shadow:0 0 0 14px rgba(255,62,165,.15),0 0 0 30px rgba(34,225,255,.06),var(--glow)}}
+.callInfo h2{margin:0;font-size:28px}
+.callBtns{z-index:2;position:absolute;bottom:56px;display:flex;gap:22px}
+.cb{width:66px;height:66px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);font-size:24px;display:grid;place-items:center;color:#fff;transition:transform .15s}
+.cb:active{transform:scale(.88)}
+.cb.red{background:#ff3b5c;box-shadow:0 6px 24px rgba(255,59,92,.5)}.cb.green{background:#20d68a;box-shadow:0 6px 24px rgba(32,214,138,.5);animation:pop .6s infinite alternate}.cb.off{background:#fff;color:#000}
+/* onboarding + splash */
 #onb{justify-content:center;padding:30px;gap:14px;text-align:center}
-#onb .logo{font-size:64px}
-#onb h1{margin:0;font-size:40px}
-#onb h1 span{color:var(--accent)}
-#toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:20px;font-size:14px;z-index:99;opacity:0;transition:.3s;pointer-events:none;max-width:90%;text-align:center}
-#toast.show{opacity:1}
-.settings .row{cursor:pointer}
-.swatch{width:34px;height:34px;border-radius:50%;display:inline-block;margin:4px;border:2px solid var(--line)}
-.rec{color:#e5484d;animation:pulse 1s infinite}
-@keyframes pulse{50%{opacity:.4}}
+#onb img,#splash img{width:150px;height:150px;border-radius:44px;margin:0 auto;box-shadow:0 20px 60px rgba(255,62,165,.45);animation:pop .7s}
+.word{font-size:52px;font-weight:900;font-style:italic;letter-spacing:-1.5px;margin:6px 0 0}
+.tag{letter-spacing:5px;font-weight:700;font-size:12px;color:var(--muted)}
+.tag em{color:var(--accent);font-style:normal}.tag u{color:#ff9a3d;text-decoration:none}
+#splash{position:absolute;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:opacity .5s}
+#splash.out{opacity:0;pointer-events:none}
+#toast{position:absolute;left:50%;top:22px;transform:translate(-50%,-30px);background:var(--card);color:var(--text);padding:12px 20px;border-radius:20px;font-size:14px;font-weight:600;z-index:99;opacity:0;transition:.3s cubic-bezier(.2,.9,.3,1.3);pointer-events:none;max-width:90%;text-align:center;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.swatch{width:38px;height:38px;border-radius:14px;display:inline-block;margin:4px;border:2px solid var(--line)}
+.rec{color:#ff3b5c;animation:blink 1s infinite;font-weight:700}
+@keyframes blink{50%{opacity:.4}}
 .check{width:22px;height:22px;accent-color:var(--accent)}
+.idcard{background:var(--grad);border-radius:24px;padding:18px;color:#fff;margin:6px 0 14px;box-shadow:var(--glow)}
+.idcard b{font-size:22px;letter-spacing:1px}
 </style>
 </head>
 <body>
 
 <!-- Onboarding -->
+<div id="splash"><img src="logo.png" alt=""><div class="word gt">Baatein</div><div class="tag">CHAT <em>•</em> CONNECT <u>•</u> SHARE</div></div>
+
 <div id="onb" class="screen hidden">
-  <div class="logo">💬</div>
-  <h1>Baat<span>chit</span></h1>
-  <p class="sub" style="font-size:15px">Chat, voice and video calls, stories and snaps, all private and peer-to-peer.</p>
-  <input id="onbName" placeholder="Your name" maxlength="30">
-  <button class="btn" onclick="finishOnb()">Get started</button>
+  <img src="logo.png" alt="">
+  <div class="word gt">Baatein</div>
+  <div class="tag">CHAT <em>•</em> CONNECT <u>•</u> SHARE</div>
+  <p class="sub" style="font-size:14.5px;line-height:1.6;margin:10px 0">Chats, snaps, stories, voice & video calls.<br>Private, phone-to-phone 🔒</p>
+  <input id="onbName" placeholder="What should friends call you?" maxlength="30">
+  <button class="btn" onclick="finishOnb()">Let's go ✨</button>
 </div>
 
 <!-- Home -->
 <div id="home" class="screen hidden">
   <header>
-    <h1>Baat<span>chit</span></h1>
-    <span id="net" class="sub">connecting…</span>
+    <div class="brand"><img src="logo.png" alt=""><b class="gt">Baatein</b></div>
+    <span id="net" class="pill">connecting</span>
     <button class="ib" onclick="openSearch()">🔍</button>
     <button class="ib" onclick="homeMenu()">⋮</button>
   </header>
-  <div id="searchBar" class="hidden" style="padding:8px;background:var(--panel)"><input id="searchIn" placeholder="Search chats & messages" oninput="renderHome()"></div>
-  <div class="tabs">
-    <button data-t="chats" class="on" onclick="tab('chats')">Chats</button>
-    <button data-t="stories" onclick="tab('stories')">Stories</button>
-    <button data-t="calls" onclick="tab('calls')">Calls</button>
-  </div>
+  <div id="searchBar" class="hidden" style="padding:8px 12px;background:var(--panel);z-index:2"><input id="searchIn" placeholder="Search chats & messages" oninput="renderHome()"></div>
   <div id="homeList" class="list"></div>
   <button class="fab" id="fab" onclick="fabClick()">✚</button>
+  <nav class="nav">
+    <button data-t="chats" class="on" onclick="tab('chats')"><i>💬</i>Chats</button>
+    <button data-t="stories" onclick="tab('stories')"><i>✨</i>Stories</button>
+    <button class="snap" onclick="openCam()">📸</button>
+    <button data-t="calls" onclick="tab('calls')"><i>📞</i>Calls</button>
+    <button data-t="me" onclick="tab('me')"><i>🙂</i>Me</button>
+  </nav>
+</div>
+
+<!-- Camera (snaps) -->
+<div id="cam" class="hidden">
+  <video id="camV" autoplay playsinline muted class="mirror"></video>
+  <img id="camShot" class="hidden" alt="">
+  <div class="camTop"><button class="ib" onclick="closeCam()">✕</button><button class="ib" id="camFlip" onclick="flipSnapCam()">🔄</button></div>
+  <div class="camBot" id="camBot"><button class="ib" style="background:rgba(0,0,0,.35);color:#fff" onclick="$('#fileIn2').click()">🖼</button><button class="shutter" onclick="snap()"></button><span style="width:42px"></span></div>
+  <input id="camCap" class="hidden" placeholder="Add a caption…" maxlength="80">
+  <div class="camAct hidden" id="camAct"><button onclick="retake()">↺ Retake</button><button onclick="snapToStory()">✨ My Story</button><button class="go" onclick="snapSendSheet()">Send ➤</button></div>
+  <input type="file" id="fileIn2" accept="image/*" class="hidden" onchange="pickToCam(this)">
 </div>
 
 <!-- Chat -->
@@ -196,16 +259,17 @@ let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>IDB.set('stat
 let peer=null,conns={},online={},curChat=null,replyTo=null,onceMode=false,ttl=0;
 const TTLS=[0,10,60,3600,86400];const TTLN={0:'Off',10:'10s',60:'1m',3600:'1h',86400:'24h'};
 
+function setNet(t,on){const n=$('#net');n.textContent=t;n.classList.toggle('on',!!on)}
 function initPeer(){
   peer=new Peer(S.me.id,{debug:0});
-  peer.on('open',()=>{$('#net').textContent='online';connectAll()});
+  peer.on('open',()=>{setNet('online',true);connectAll()});
   peer.on('connection',c=>setupConn(c));
   peer.on('call',onIncomingCall);
-  peer.on('disconnected',()=>{$('#net').textContent='reconnecting…';setTimeout(()=>{try{peer.reconnect()}catch(e){}},2000)});
+  peer.on('disconnected',()=>{setNet('reconnecting');setTimeout(()=>{try{peer.reconnect()}catch(e){}},2000)});
   peer.on('error',e=>{
     if(e.type==='peer-unavailable'){return}
     if(e.type==='unavailable-id'){toast('This ID is in use on another device');}
-    $('#net').textContent='offline';
+    setNet('offline');
   });
 }
 function connectAll(){Object.keys(S.contacts).forEach(id=>{if(!conns[id]||!conns[id].open)connectTo(id)})}
@@ -259,6 +323,7 @@ function onData(from,d){
       save();refresh();break}}
     return;
   }
+  if(d.t==='callend'){if(call&&call.peer===from)endUI();return}
   if(d.t==='story'){if(!S.stories.find(s=>s.id===d.s.id)){S.stories.push({...d.s,from,seen:false});save();refresh()}return}
 }
 function notify(ch,m){
@@ -327,12 +392,12 @@ setInterval(()=>{let ch=false;const now=Date.now();
 
 /* ---------- Rendering: home ---------- */
 let curTab='chats';
-function tab(t){curTab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#fab').textContent={chats:'✚',stories:'📸',calls:'📞'}[t];renderHome()}
+function tab(t){curTab=t;document.querySelectorAll('.nav button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#fab').textContent={chats:'✚',stories:'✨',calls:'📞'}[t]||'';$('#fab').classList.toggle('hidden',t==='me');renderHome()}
 let rhT;function renderHomeSoon(){clearTimeout(rhT);rhT=setTimeout(renderHome,50)}
 function refresh(){renderHomeSoon();if(curChat)renderChat()}
 function lastPreview(ch){const m=ch.msgs[ch.msgs.length-1];if(!m)return ch.group?'Group created':'Say hi 👋';
   if(ch._typing&&Date.now()-ch._typing<3000)return`<i style="color:var(--accent2)">typing…</i>`;
-  const p=m.deleted?'🚫 Message deleted':m.kind==='image'?(m.once?'👁 Photo':'📷 Photo'):m.kind==='audio'?'🎤 Voice message':esc(m.body);
+  const p=m.deleted?'🚫 Message deleted':m.kind==='image'?(m.once?'<b class="gt">📸 Snap</b>':'📷 Photo'):m.kind==='audio'?'🎤 Voice message':esc(m.body);
   return (m.mine?tick(m)+' ':(ch.group&&m.name?esc(m.name)+': ':''))+p}
 function tick(m){if(!m.mine)return'';return{p:'🕓',s:'<span class="tick">✓</span>',d:'<span class="tick">✓✓</span>',r:'<span class="tick r">✓✓</span>'}[m.st||'p']}
 function renderHome(){
@@ -346,29 +411,39 @@ function renderHome(){
       return`<div class="row" onclick="openChat('${c.id}')">${self?'<div class="av" style="background:var(--accent)">🔖</div>':avatar(c.name,c.id,!c.group&&online[c.id])}
       <div class="grow"><div class="t1"><span>${c.pinned?'📌 ':''}${esc(c.name)}${c.group?' <span class="sub">👥</span>':''}${c.muted?' 🔕':''}</span><small>${last?fmtD(last.ts):''}</small></div>
       <div class="t2"><span style="overflow:hidden;text-overflow:ellipsis">${lastPreview(c)}</span>${c.unread?`<span class="badge">${c.unread}</span>`:''}</div></div></div>`}).join('')
-      ||'<div class="empty">No chats yet.<br>Tap ✚ to add a friend by their Baatchit ID.</div>';
+      ||'<div class="empty"><span class="big">💬</span><b>No chats yet</b><br>Tap ✚ to add a friend by their Baatein ID,<br>or 📸 to send a snap.</div>';
   }else if(curTab==='stories'){
     const mine=S.stories.filter(s=>s.from===S.me.id);
     const by={};S.stories.filter(s=>s.from!==S.me.id).forEach(s=>(by[s.from]=by[s.from]||[]).push(s));
-    let h=`<div class="row" onclick="${mine.length?`viewStories('${S.me.id}')`:'newStory()'}"><div class="ring ${mine.length?'':'seen'}">${avatar(S.me.name,S.me.id)}</div><div class="grow"><div class="t1">My story</div><div class="t2">${mine.length?mine.length+' update(s), tap to view':'Tap to add a story, gone after 24 hours'}</div></div><button class="ib" onclick="event.stopPropagation();newStory()">✚</button></div>`;
-    h+=`<div class="sub" style="padding:12px 16px 4px">RECENT UPDATES</div>`;
-    const ids=Object.keys(by);
-    h+=ids.map(id=>{const ss=by[id],seen=ss.every(s=>s.seen),c=S.contacts[id];return`<div class="row" onclick="viewStories('${id}')"><div class="ring ${seen?'seen':''}">${avatar(c?.name,id)}</div><div class="grow"><div class="t1">${esc(c?.nick||c?.name||id)}</div><div class="t2">${fmtD(ss.at(-1).ts)}</div></div></div>`}).join('')||'<div class="empty">No updates from friends yet.</div>';
+    const ids=Object.keys(by).sort((a,b)=>by[a].every(x=>x.seen)-by[b].every(x=>x.seen));
+    let h=`<div class="storyStrip"><div class="st" onclick="${mine.length?`viewStories('${S.me.id}')`:'openCam()'}"><div class="ring ${mine.length?'':'seen'}">${avatar(S.me.name,S.me.id)}</div><span>${mine.length?'My story':'＋ Add'}</span></div>`+
+      ids.map(id=>{const ss=by[id],seen=ss.every(s=>s.seen),c=S.contacts[id];return`<div class="st" onclick="viewStories('${id}')"><div class="ring ${seen?'seen':''}">${avatar(c?.nick||c?.name,id)}</div><span>${esc(c?.nick||c?.name||id)}</span></div>`}).join('')+`</div>`;
+    h+=`<div class="sect">RECENT UPDATES</div>`;
+    h+=ids.map(id=>{const ss=by[id],seen=ss.every(s=>s.seen),c=S.contacts[id];return`<div class="row" onclick="viewStories('${id}')"><div class="ring ${seen?'seen':''}">${avatar(c?.nick||c?.name,id)}</div><div class="grow"><div class="t1">${esc(c?.nick||c?.name||id)}</div><div class="t2">${ss.length} update${ss.length>1?'s':''} · ${fmtD(ss.at(-1).ts)}</div></div></div>`}).join('')||'<div class="empty"><span class="big">✨</span><b>No stories yet</b><br>Stories from friends show up here and vanish after 24 hours.<br>Tap 📸 to post yours.</div>';
     L.innerHTML=h;
+  }else if(curTab==='calls'){
+    L.innerHTML=S.calls.slice().reverse().map(c=>{const ct=S.contacts[c.peer];return`<div class="row"><div>${avatar(ct?.nick||ct?.name,c.peer)}</div><div class="grow"><div class="t1">${esc(ct?.nick||ct?.name||c.peer)}</div><div class="t2"><span style="color:${c.missed?'#ff3b5c':'var(--muted)'}">${c.out?'↗':'↙'} ${c.missed?'Missed':c.out?'Outgoing':'Incoming'} ${c.video?'video':'voice'}${c.dur?' · '+fmtDur(c.dur):''} · ${fmtD(c.ts)}</span></div></div><button class="ib" onclick="callPeer('${c.peer}',${c.video})">${c.video?'📹':'📞'}</button></div>`}).join('')||'<div class="empty"><span class="big">📞</span><b>No calls yet</b><br>Tap 📞 to voice or video call a friend.</div>';
   }else{
-    L.innerHTML=S.calls.slice().reverse().map(c=>{const ct=S.contacts[c.peer];return`<div class="row"><div>${avatar(ct?.name,c.peer)}</div><div class="grow"><div class="t1">${esc(ct?.nick||ct?.name||c.peer)}</div><div class="t2"><span style="color:${c.missed?'#e5484d':'var(--muted)'}">${c.out?'↗':'↙'} ${c.missed?'Missed':c.out?'Outgoing':'Incoming'} ${c.video?'video':'voice'}${c.dur?' · '+fmtDur(c.dur):''} · ${fmtD(c.ts)}</span></div></div><button class="ib" onclick="callPeer('${c.peer}',${c.video})">${c.video?'📹':'📞'}</button></div>`}).join('')||'<div class="empty">No calls yet.</div>';
+    L.innerHTML=`<div style="text-align:center;padding:18px 10px 4px"><div style="display:inline-block;filter:drop-shadow(0 8px 24px rgba(255,62,165,.4))">${avatar(S.me.name,S.me.id,false,96)}</div><h2 style="margin:12px 0 2px">${esc(S.me.name)}</h2><div class="sub">${esc(S.me.about||'')}</div></div>
+    <div class="idcard"><div style="font-size:12px;opacity:.85;font-weight:700;letter-spacing:1px">MY BAATEIN ID</div><b>${S.me.id}</b><div style="display:flex;gap:8px;margin-top:12px"><button class="chip" style="background:rgba(255,255,255,.2);color:#fff;border:0" onclick="copyId()">📋 Copy</button><button class="chip" style="background:rgba(255,255,255,.2);color:#fff;border:0" onclick="shareId()">📤 Share with friends</button></div></div>
+    <div class="menu">
+    <button onclick="profileSheet()">✏️ Edit profile</button>
+    <button onclick="openChat('${S.me.id}')">🔖 Saved messages</button>
+    <button onclick="newGroupSheet()">👥 New group</button>
+    <button onclick="themeSheet()">🎨 Theme & wallpaper</button>
+    <button onclick="aboutSheet()">ℹ️ About Baatein</button></div>`;
   }
 }
 const fmtDur=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
-function fabClick(){if(curTab==='chats')newChatSheet();else if(curTab==='stories')newStory();else pickForCall()}
+function fabClick(){if(curTab==='chats')newChatSheet();else if(curTab==='stories')openCam();else pickForCall()}
 function openSearch(){$('#searchBar').classList.toggle('hidden');$('#searchIn').value='';renderHome();if(!$('#searchBar').classList.contains('hidden'))$('#searchIn').focus()}
 
 /* ---------- Sheets ---------- */
 function sheet(h){$('#sheetBox').innerHTML=h;$('#sheet').classList.remove('hidden')}
 function closeSheet(){$('#sheet').classList.add('hidden')}
 function newChatSheet(){sheet(`<h3>New chat</h3>
-  <p class="sub">Your Baatchit ID: <b style="color:var(--accent)">${S.me.id}</b> <button class="chip" onclick="copyId()">Copy</button> <button class="chip" onclick="shareId()">Share</button></p>
-  <input id="addId" placeholder="Friend's Baatchit ID (e.g. bc-ab12cd)" autocapitalize="off">
+  <p class="sub">Your Baatein ID: <b style="color:var(--accent)">${S.me.id}</b> <button class="chip" onclick="copyId()">Copy</button> <button class="chip" onclick="shareId()">Share</button></p>
+  <input id="addId" placeholder="Friend's Baatein ID (e.g. bc-ab12cd)" autocapitalize="off">
   <input id="addNick" placeholder="Name to save (optional)" style="margin-top:8px">
   <button class="btn" onclick="addContact()">Add & chat</button>
   <button class="btn alt" onclick="newGroupSheet()">👥 New group</button>`)}
@@ -381,13 +456,13 @@ function createGroup(){const name=$('#gName').value.trim()||'New group';const me
   const g={id:'g-'+uid(),name,members:[S.me.id,...mem],admin:S.me.id};ensureChat(g.id,name,g);save();closeSheet();openChat(g.id);
   pushMsg('text',`${S.me.name} created group "${name}"`,{sys:true})}
 function copyId(){navigator.clipboard?.writeText(S.me.id);try{Android.copy(S.me.id)}catch(e){}toast('ID copied')}
-function shareId(){const t=`Chat with me on Baatchit! My ID: ${S.me.id}`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{Android.share(t)}catch(e){copyId()}}}
+function shareId(){const t=`Chat with me on Baatein! My ID: ${S.me.id}`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{Android.share(t)}catch(e){copyId()}}}
 function homeMenu(){sheet(`<div class="menu">
   <button onclick="profileSheet()">👤 Profile & my ID</button>
   <button onclick="newGroupSheet()">👥 New group</button>
   <button onclick="openChat('${S.me.id}');closeSheet()">🔖 Saved messages</button>
   <button onclick="themeSheet()">🎨 Theme & wallpaper</button>
-  <button onclick="aboutSheet()">ℹ️ About Baatchit</button></div>`)}
+  <button onclick="aboutSheet()">ℹ️ About Baatein</button></div>`)}
 function profileSheet(){sheet(`<h3>Profile</h3><div style="display:flex;justify-content:center;margin-bottom:12px">${avatar(S.me.name,S.me.id,false,90)}</div>
   <input id="pName" value="${esc(S.me.name)}" placeholder="Name"><input id="pAbout" value="${esc(S.me.about||'')}" placeholder="About" style="margin-top:8px">
   <p>Your ID: <b style="color:var(--accent)">${S.me.id}</b></p><button class="chip" onclick="copyId()">Copy ID</button> <button class="chip" onclick="shareId()">Share ID</button>
@@ -397,7 +472,7 @@ function themeSheet(){const walls=['','#1a1033','#0b2b26','#2b1020','#10223b','#
   <h3 style="margin-top:18px">Chat wallpaper</h3>${walls.map(w=>`<span class="swatch" style="background:${w||'var(--bg)'}" onclick="S.settings.wall='${w}';applyTheme();save()"></span>`).join('')}`)}
 function setTheme(t){S.settings.theme=t;applyTheme();save();themeSheet()}
 function applyTheme(){document.body.classList.toggle('light',S.settings.theme==='light');document.documentElement.style.setProperty('--wall',S.settings.wall||'var(--bg)')}
-function aboutSheet(){sheet(`<h3>Baatchit 💬</h3><p class="sub" style="font-size:14px;line-height:1.6">Peer-to-peer messaging: messages, photos, voice notes and calls go directly between phones, encrypted in transit by WebRTC (DTLS/SRTP). Nothing is stored on a server, and your chats live only on this device.<br><br>Messages to an offline friend wait (🕓) and are delivered the next time you are both online.</p><button class="btn" onclick="closeSheet()">OK</button>`)}
+function aboutSheet(){sheet(`<h3>Baatein 💬</h3><p class="sub" style="font-size:14px;line-height:1.6">Peer-to-peer messaging: messages, photos, voice notes and calls go directly between phones, encrypted in transit by WebRTC (DTLS/SRTP). Nothing is stored on a server, and your chats live only on this device.<br><br>Messages to an offline friend wait (🕓) and are delivered the next time you are both online.</p><button class="btn" onclick="closeSheet()">OK</button>`)}
 
 /* ---------- Chat view ---------- */
 function openChat(id){curChat=id;const ch=S.chats[id];ch.unread=0;ttl=ch.ttl||0;updTtl();
@@ -420,8 +495,8 @@ function renderChat(scroll){
     if(m.sys)return h+`<div class="day">${esc(m.body)}</div>`;
     let body;
     if(m.deleted)body='🚫 This message was deleted';
-    else if(m.once&&!m.mine)body=m.opened?'<div class="once">👁 Opened</div>':`<div class="once" onclick="event.stopPropagation();openOnce('${m.id}')">👁 Tap to view ${m.kind==='image'?'photo':'voice note'} (once)</div>`;
-    else if(m.once&&m.mine)body=`<div class="once">👁 ${m.kind==='image'?'Photo':'Voice'} · ${m.openedByThem?'Opened':'View once'}</div>`;
+    else if(m.once&&!m.mine)body=m.opened?`<div class="snapbox opened"><span class="sq"></span>Opened</div>`:`<div class="snapbox" onclick="event.stopPropagation();openOnce('${m.id}')"><span class="sq">${m.kind==='image'?'📸':'🎤'}</span>Tap to view ${m.kind==='image'?'snap':'voice snap'}</div>`;
+    else if(m.once&&m.mine)body=`<div class="snapbox ${m.openedByThem?'opened':''}"><span class="sq">${m.kind==='image'?'📸':'🎤'}</span>${m.openedByThem?'Opened':'Delivered snap'}</div>`;
     else if(m.kind==='image')body=`<img src="${m.body}" onclick="event.stopPropagation();viewImg('${m.id}')">`;
     else if(m.kind==='audio')body=`<audio controls src="${m.body}" onclick="event.stopPropagation()"></audio>`;
     else body=linkify(esc(m.body));
@@ -452,7 +527,7 @@ function forwardSheet(id){const m=findMsg(id);const cs=Object.values(S.chats).fi
   sheet(`<h3>Forward to…</h3>${cs.map(c=>`<div class="row" onclick="doForward('${id}','${c.id}')">${avatar(c.name,c.id)}<span class="grow">${esc(c.name)}</span></div>`).join('')||'<p class="sub">No other chats</p>'}`)}
 function doForward(id,to){const m=findMsg(id);const back=curChat;curChat=to;pushMsg(m.kind,m.body,{fwd:true});curChat=back;closeSheet();toast('Forwarded');renderChat()}
 function openOnce(id){const m=findMsg(id);if(m.opened)return;
-  sheet(m.kind==='image'?`<img src="${m.body}" style="width:100%;border-radius:12px"><button class="btn" onclick="closeSheet()">Close (photo will be gone)</button>`:`<audio controls autoplay src="${m.body}" style="width:100%"></audio><button class="btn" onclick="closeSheet()">Close</button>`);
+  sheet(m.kind==='image'?`<img src="${m.body}" style="width:100%;border-radius:18px">${m.cap?`<div style="text-align:center;font-weight:700;margin-top:10px">${esc(m.cap)}</div>`:''}<button class="btn" onclick="closeSheet()">Close (photo will be gone)</button>`:`<audio controls autoplay src="${m.body}" style="width:100%"></audio><button class="btn" onclick="closeSheet()">Close</button>`);
   m.opened=true;m.body='';sendTo(m.from,{t:'opened',id});save();renderChat()}
 function viewImg(id){sheet(`<img src="${findMsg(id).body}" style="width:100%;border-radius:12px"><button class="btn alt" onclick="closeSheet()">Close</button>`)}
 function chatMenu(){const ch=S.chats[curChat];sheet(`<div class="menu">
@@ -491,6 +566,32 @@ function showStory(){clearTimeout(sTimer);const s=sq[si];if(!s){$('#storyView').
   sTimer=setTimeout(nextStory,5000)}
 function nextStory(){si++;showStory()}
 
+
+/* ---------- Snap camera ---------- */
+let camStream=null,camFacing='user',shotData=null;
+async function openCam(){$('#cam').classList.remove('hidden');retake();
+  try{camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:camFacing,width:{ideal:1280}},audio:false});$('#camV').srcObject=camStream;$('#camV').classList.toggle('mirror',camFacing==='user')}
+  catch(e){toast('Camera permission needed, or pick from gallery 🖼')}}
+function stopCam(){camStream&&camStream.getTracks().forEach(t=>t.stop());camStream=null;$('#camV').srcObject=null}
+function closeCam(){stopCam();$('#cam').classList.add('hidden')}
+async function flipSnapCam(){camFacing=camFacing==='user'?'environment':'user';stopCam();openCam()}
+function snap(){const v=$('#camV');if(!v.videoWidth)return toast('Camera not ready');
+  const k=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=v.videoWidth*k;c.height=v.videoHeight*k;const x=c.getContext('2d');
+  if(camFacing==='user'){x.translate(c.width,0);x.scale(-1,1)}x.drawImage(v,0,0,c.width,c.height);showShot(c.toDataURL('image/jpeg',.75));try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}
+async function pickToCam(inp){const f=inp.files[0];inp.value='';if(f)showShot(await compress(f))}
+function showShot(d){shotData=d;$('#camShot').src=d;$('#camShot').classList.remove('hidden');['#camAct','#camCap'].forEach(s=>$(s).classList.remove('hidden'));$('#camBot').classList.add('hidden');$('#camFlip').classList.add('hidden');$('#camCap').value=''}
+function retake(){shotData=null;$('#camShot').classList.add('hidden');['#camAct','#camCap'].forEach(s=>$(s).classList.add('hidden'));$('#camBot').classList.remove('hidden');$('#camFlip').classList.remove('hidden')}
+function snapToStory(){if(!shotData)return;addStory({id:uid(),from:S.me.id,name:S.me.name,kind:'image',body:shotData,cap:$('#camCap').value.trim(),ts:Date.now()});closeCam();tab('stories')}
+function snapSendSheet(){const cs=Object.values(S.chats).filter(c=>c.id!==S.me.id);
+  sheet(`<h3>Send snap to…</h3><p class="sub">Snaps can be opened once, then they're gone 👻</p>
+  <label class="row" style="padding:10px 4px"><input type="checkbox" class="check" value="__story">${avatar(S.me.name,S.me.id)}<span class="grow"><b>My Story</b><div class="sub">All friends · 24h</div></span></label>
+  ${cs.map(c=>`<label class="row" style="padding:10px 4px"><input type="checkbox" class="check" value="${c.id}">${avatar(c.name,c.id,!c.group&&online[c.id])}<span class="grow">${esc(c.name)}</span></label>`).join('')}
+  <button class="btn" onclick="sendSnap()">Send ➤</button>`)}
+function sendSnap(){const to=[...document.querySelectorAll('#sheetBox .check:checked')].map(x=>x.value);if(!to.length)return toast('Pick who gets it');
+  const cap=$('#camCap').value.trim(),back=curChat,om=onceMode,tt=ttl;onceMode=true;ttl=0;
+  to.forEach(id=>{if(id==='__story')return addStory({id:uid(),from:S.me.id,name:S.me.name,kind:'image',body:shotData,cap,ts:Date.now()});curChat=id;onceMode=true;pushMsg('image',shotData,cap?{cap}:{})});
+  curChat=back;onceMode=om;ttl=tt;$('#onceChip').classList.toggle('on',om);closeSheet();closeCam();toast(`Snap sent to ${to.length} 🚀`);renderHome()}
+
 /* ---------- Calls ---------- */
 let call=null,localStream=null,callRec=null,callTick,facing='user';
 function pickForCall(){const cs=Object.values(S.contacts);sheet(`<h3>Start a call</h3>${cs.map(c=>`<div class="row">${avatar(c.nick||c.name,c.id,online[c.id])}<span class="grow">${esc(c.nick||c.name)}</span><button class="ib" onclick="closeSheet();callPeer('${c.id}',false)">📞</button><button class="ib" onclick="closeSheet();callPeer('${c.id}',true)">📹</button></div>`).join('')||'<p class="sub">Add friends first</p>'}`)}
@@ -504,26 +605,29 @@ async function callPeer(id,video){
   call=peer.call(id,localStream,{metadata:{video,name:S.me.name}});
   callRec={peer:id,video,out:true,ts:Date.now(),missed:true};
   showCall(c?.nick||c?.name||id,id,video,'Ringing…',[{i:'🔇',f:'toggleMute(this)'},...(video?[{i:'🔄',f:'flipCam()'},{i:'📷',f:'toggleCam(this)'}]:[{i:'🔊',f:'toggleSpeaker(this)'}]),{i:'📵',c:'red',f:'hangup()'}]);
-  wireCall(call,video);
+  wireCall(call,video);ringtone(true,true);
   setTimeout(()=>{if(call&&!callRec.dur&&callRec.missed&&!callRec._ans){toast('No answer');hangup()}},45000);
 }
+let incT;
+function stopVibe(){try{Android.stopRing()}catch(e){}try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
 function onIncomingCall(inc){
   if(call){inc.close();return}
   const id=inc.peer,video=!!inc.metadata?.video,c=S.contacts[id]||(S.contacts[id]={id,name:inc.metadata?.name||id});
   call=inc;callRec={peer:id,video,out:false,ts:Date.now(),missed:true};
   try{Android.ring(c.nick||c.name,video)}catch(e){}
+  clearTimeout(incT);incT=setTimeout(()=>{if(call===inc&&!callRec?._ans){toast('Missed call');hangup()}},45000);
   ringtone(true);
   showCall(c.nick||c.name,id,video,`Incoming ${video?'video':'voice'} call…`,[{i:'📵',c:'red',f:'hangup()'},{i:video?'📹':'📞',c:'green',f:'answer()'}]);
   inc.on('close',()=>endUI());
 }
-async function answer(){ringtone(false);const v=callRec.video;
+async function answer(){ringtone(false);stopVibe();clearTimeout(incT);const v=callRec.video;
   try{localStream=await getMedia(v)}catch(e){toast('Camera/mic permission needed');return hangup()}
   call.answer(localStream);wireCall(call,v);
   $('#callBtns').innerHTML=btns([{i:'🔇',f:'toggleMute(this)'},...(v?[{i:'🔄',f:'flipCam()'},{i:'📷',f:'toggleCam(this)'}]:[{i:'🔊',f:'toggleSpeaker(this)'}]),{i:'📵',c:'red',f:'hangup()'}]);
 }
 function wireCall(c,video){
   if(video&&localStream){$('#localV').srcObject=localStream;$('#localV').classList.remove('hidden')}
-  c.on('stream',rs=>{callRec._ans=true;callRec.missed=false;callRec.start=Date.now();
+  c.on('stream',rs=>{if(!callRec||callRec._ans)return;ringtone(false);stopVibe();callRec._ans=true;callRec.missed=false;callRec.start=Date.now();
     if(video){$('#remoteV').srcObject=rs;$('#remoteV').classList.remove('hidden');$('#callInfo').style.opacity=.0}
     else $('#remoteA').srcObject=rs;
     clearInterval(callTick);callTick=setInterval(()=>{$('#callState').textContent=fmtDur(Math.floor((Date.now()-callRec.start)/1000));if(video){$('#callInfo').style.opacity=1;$('#callInfo').style.marginTop='4vh'}},1000)});
@@ -531,8 +635,8 @@ function wireCall(c,video){
 }
 function btns(a){return a.map(b=>`<button class="cb ${b.c||''}" onclick="${b.f}">${b.i}</button>`).join('')}
 function showCall(name,id,video,state,b){$('#callAv').innerHTML=avatar(name,id,false,110);$('#callName').textContent=name;$('#callState').textContent=state;$('#callBtns').innerHTML=btns(b);$('#callInfo').style.opacity=1;$('#callInfo').style.marginTop='18vh';$('#callView').classList.remove('hidden')}
-function hangup(){try{call&&call.close()}catch(e){}endUI()}
-function endUI(){if(!call&&$('#callView').classList.contains('hidden'))return;ringtone(false);clearInterval(callTick);
+function hangup(){if(callRec)sendTo(callRec.peer,{t:'callend'});try{call&&call.close()}catch(e){}endUI()}
+function endUI(){ringtone(false);stopVibe();clearTimeout(incT);if(!call&&$('#callView').classList.contains('hidden'))return;clearInterval(callTick);
   if(callRec){if(callRec.start)callRec.dur=Math.floor((Date.now()-callRec.start)/1000);delete callRec.start;delete callRec._ans;S.calls.push(callRec);if(S.calls.length>200)S.calls.shift();save()}
   callRec=null;call=null;localStream&&localStream.getTracks().forEach(t=>t.stop());localStream=null;
   ['#remoteV','#localV'].forEach(s=>{$(s).srcObject=null;$(s).classList.add('hidden')});$('#remoteA').srcObject=null;
@@ -542,18 +646,19 @@ function toggleCam(b){const t=localStream?.getVideoTracks()[0];if(!t)return;t.en
 function toggleSpeaker(b){b.classList.toggle('off');try{Android.speaker(b.classList.contains('off'))}catch(e){}}
 async function flipCam(){facing=facing==='user'?'environment':'user';try{const ns=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing}});const nt=ns.getVideoTracks()[0];
   const sender=call.peerConnection.getSenders().find(s=>s.track&&s.track.kind==='video');await sender.replaceTrack(nt);localStream.getVideoTracks().forEach(t=>{t.stop();localStream.removeTrack(t)});localStream.addTrack(nt);$('#localV').srcObject=localStream}catch(e){toast('Could not switch camera')}}
-let ringCtx,ringInt;function ringtone(on){try{if(on){ringCtx=new AudioContext();ringInt=setInterval(()=>{const o=ringCtx.createOscillator(),g=ringCtx.createGain();o.frequency.value=660;o.connect(g);g.connect(ringCtx.destination);g.gain.setValueAtTime(.2,ringCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ringCtx.currentTime+.8);o.start();o.stop(ringCtx.currentTime+.8)},1200)}else{clearInterval(ringInt);ringCtx&&ringCtx.close();ringCtx=null}}catch(e){}}
+let ringCtx,ringInt;function ringtone(on,back){try{if(on){if(ringCtx)return;ringCtx=new AudioContext();ringInt=setInterval(()=>{const o=ringCtx.createOscillator(),g=ringCtx.createGain();o.frequency.value=back?440:660;o.connect(g);g.connect(ringCtx.destination);g.gain.setValueAtTime(.2,ringCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ringCtx.currentTime+.8);o.start();o.stop(ringCtx.currentTime+.8)},1200)}else{clearInterval(ringInt);ringInt=null;ringCtx&&ringCtx.close();ringCtx=null}}catch(e){}}
 
 /* ---------- Boot ---------- */
 function finishOnb(){const n=$('#onbName').value.trim();if(!n)return toast('Enter your name');
-  S.me={id:'bc-'+Math.random().toString(36).slice(2,8),name:n,about:'Hey there! I am on Baatchit.'};save();start()}
+  S.me={id:'bc-'+Math.random().toString(36).slice(2,8),name:n,about:'Hey there! I am on Baatein.'};save();start()}
 function start(){$('#onb').classList.add('hidden');$('#home').classList.remove('hidden');applyTheme();renderHome();
-  if(typeof Peer==='undefined'){$('#net').textContent='no internet';toast('Connect to the internet to chat');setTimeout(()=>location.reload(),8000);return}
+  if(typeof Peer==='undefined'){setNet('no internet');toast('Connect to the internet to chat');setTimeout(()=>location.reload(),8000);return}
   initPeer()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&curChat)openChat(curChat)});
 (async()=>{await IDB.open();const st=await IDB.get('state');if(st)S=Object.assign(S,st);
   for(const c of Object.values(S.chats))for(const m of c.msgs)delete m._readSent;
-  if(S.me)start();else $('#onb').classList.remove('hidden')})();
+  if(S.me)start();else $('#onb').classList.remove('hidden');
+  setTimeout(()=>{$('#splash').classList.add('out');setTimeout(()=>$('#splash').remove(),600)},1100)})();
 </script>
 </body>
 </html>
