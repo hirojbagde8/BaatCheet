@@ -2,6 +2,8 @@ name: Build Baatchit APK
 on:
   push:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,3 +17,8 @@ jobs:
       - run: cp app/build/outputs/apk/release/app-release.apk Baatchit.apk
       - uses: actions/upload-artifact@v4
         with: { name: Baatchit-APK, path: Baatchit.apk }
+      - name: Publish APK as a release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release delete baatchit-latest --yes --cleanup-tag || true
+          gh release create baatchit-latest Baatchit.apk --target "$GITHUB_SHA" --title "Baatchit (latest)" --notes "Download Baatchit.apk below and install it on your Android phone."
