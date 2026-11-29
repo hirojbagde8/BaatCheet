@@ -142,6 +142,58 @@ header{background:var(--panel);backdrop-filter:blur(18px);-webkit-backdrop-filte
 .check{width:22px;height:22px;accent-color:var(--accent)}
 .idcard{background:var(--grad);border-radius:24px;padding:18px;color:#fff;margin:6px 0 14px;box-shadow:var(--glow)}
 .idcard b{font-size:22px;letter-spacing:1px}
+
+.av{background-size:cover!important;background-position:center!important}
+.av .mood{position:absolute;right:-6px;top:-6px;font-size:15px;background:var(--card);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;border:2px solid var(--bg)}
+.m{font-size:var(--fs,15px)}
+.m.bigemo{background:none!important;box-shadow:none!important;border:0!important;font-size:64px;line-height:1.1;padding:2px}
+.m.bigemo .meta,.m.stk .meta{color:var(--muted)}
+.m.stk{background:none!important;box-shadow:none!important;border:0!important;padding:2px}
+.bigemo .e,.stkE{display:inline-block;animation:emoBounce 1.4s ease-in-out infinite}
+@keyframes emoBounce{0%,100%{transform:translateY(0) scale(1)}25%{transform:translateY(-8px) scale(1.12) rotate(-6deg)}50%{transform:scale(.95) rotate(4deg)}}
+.stkE{font-size:96px}
+.stkE.beat{animation:beat 1s infinite}.stkE.spin{animation:wob 1.6s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg) scale(1.1)}75%{transform:rotate(14deg) scale(1.1)}}
+.stkT{display:inline-block;padding:14px 18px;border-radius:22px;font-weight:900;font-size:22px;color:#fff;border:4px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.35);transform:rotate(-4deg);font-style:italic;letter-spacing:-.3px;max-width:230px;text-align:center}
+.panel{position:absolute;left:0;right:0;bottom:0;height:52%;background:var(--card);border-radius:28px 28px 0 0;z-index:40;display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(0,0,0,.5);animation:up .25s cubic-bezier(.2,.9,.3,1.2)}
+.ptabs{display:flex;gap:6px;padding:12px 12px 6px;align-items:center}
+.ptabs button{padding:7px 14px;border-radius:16px;font-weight:700;font-size:13px;color:var(--muted)}
+.ptabs button.on{background:var(--grad);color:#fff}
+.pbody{flex:1;overflow-y:auto;padding:4px 10px 20px}
+.ecat{display:flex;gap:2px;overflow-x:auto;padding:0 8px 6px}
+.ecat button{font-size:20px;padding:6px 8px;border-radius:12px;opacity:.55}.ecat button.on{opacity:1;background:var(--line)}
+.egrid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;font-size:28px;text-align:center}
+.egrid button{padding:5px 0;border-radius:10px}.egrid button:active{background:var(--line);transform:scale(1.3)}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:center;justify-items:center}
+.sgrid button{padding:6px}
+.sgrid .stkT{font-size:14px;padding:8px 10px;border-width:3px}
+.sgrid .stkE{font-size:52px}
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ggrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.poll{min-width:220px}.poll b{display:block;margin-bottom:8px;font-size:15.5px}
+.popt{display:block;width:100%;text-align:left;position:relative;padding:9px 12px;border-radius:12px;margin:5px 0;background:rgba(255,255,255,.12);overflow:hidden;font-weight:600}
+.popt i{position:absolute;left:0;top:0;bottom:0;background:rgba(255,255,255,.22);transition:width .4s}
+.popt span{position:relative;display:flex;justify-content:space-between;gap:8px}
+.popt.mine{outline:2px solid #fff}
+.buzz{font-weight:800;display:flex;align-items:center;gap:8px}
+@keyframes shake{0%,100%{transform:translate(0)}10%,50%,90%{transform:translate(-10px,4px) rotate(-1deg)}30%,70%{transform:translate(10px,-4px) rotate(1deg)}}
+.shake{animation:shake .6s 2}
+#lock{position:absolute;inset:0;z-index:120;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+#lock img{width:84px;height:84px;border-radius:26px;box-shadow:var(--glow)}
+.pdots{display:flex;gap:14px}.pdots i{width:15px;height:15px;border-radius:50%;border:2px solid var(--muted)}.pdots i.f{background:var(--grad);border-color:transparent}
+.keys{display:grid;grid-template-columns:repeat(3,76px);gap:14px}
+.keys button{height:76px;border-radius:50%;background:var(--card);font-size:26px;font-weight:700;border:1px solid var(--line)}
+.keys button:active{background:var(--grad);color:#fff}
+.banner{height:120px;border-radius:26px;margin:8px 4px -48px;position:relative}
+.colors span{width:34px;height:34px;border-radius:12px;display:inline-block;margin:4px;border:3px solid transparent}
+.colors span.sel{border-color:var(--text)}
+.toggle{display:flex;align-items:center;justify-content:space-between;padding:13px 6px;font-weight:600}
+.toggle input{width:46px;height:26px;accent-color:var(--accent)}
+.lbl{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--muted);margin:16px 0 6px}
+.ph{display:flex;gap:8px}.ph input:first-child{width:86px;flex:none;text-align:center}
+.danger{color:#ff3b5c!important}
+.btn.red{background:#ff3b5c;box-shadow:0 6px 20px rgba(255,59,92,.4)}
 </style>
 </head>
 <body>
@@ -155,6 +207,8 @@ header{background:var(--panel);backdrop-filter:blur(18px);-webkit-backdrop-filte
   <div class="tag">CHAT <em>•</em> CONNECT <u>•</u> SHARE</div>
   <p class="sub" style="font-size:14.5px;line-height:1.6;margin:10px 0">Chats, snaps, stories, voice & video calls.<br>Private, phone-to-phone 🔒</p>
   <input id="onbName" placeholder="What should friends call you?" maxlength="30">
+  <div class="ph"><input id="onbCc" value="+91" type="tel"><input id="onbPhone" type="tel" placeholder="Mobile number" maxlength="15"></div>
+  <p class="sub" style="margin:0">Friends add you on Baatein with this number</p>
   <button class="btn" onclick="finishOnb()">Let's go ✨</button>
 </div>
 
@@ -204,16 +258,18 @@ header{background:var(--panel);backdrop-filter:blur(18px);-webkit-backdrop-filte
   <div class="opts">
     <button class="chip" id="onceChip" onclick="toggleOnce()">👁 View once</button>
     <button class="chip" id="ttlChip" onclick="cycleTtl()">⏱ Off</button>
-    <span id="recInfo"></span>
+    <button class="chip" id="fxChip" onclick="cycleFx()">🎙 Normal</button><span id="recInfo"></span>
   </div>
   <div class="composer">
-    <button class="ib" onclick="pickEmoji()">😊</button>
+    <button class="ib" onclick="openPanel()">😊</button>
     <textarea id="msgIn" rows="1" placeholder="Message" oninput="onType()"></textarea>
-    <button class="ib" onclick="$('#fileIn').click()">📎</button>
+    <button class="ib" onclick="attachMenu()">📎</button>
     <button class="ib" onclick="$('#camIn').click()">📷</button>
     <button class="send" id="sendBtn" onclick="sendOrRecord()">🎤</button>
   </div>
   <input type="file" id="fileIn" accept="image/*" class="hidden" onchange="sendImage(this)">
+  <input type="file" id="gifIn" accept="image/gif" class="hidden" onchange="sendGif(this)">
+  <div id="panel" class="panel hidden"></div>
   <input type="file" id="camIn" accept="image/*" capture="environment" class="hidden" onchange="sendImage(this)">
 </div>
 
@@ -233,6 +289,8 @@ header{background:var(--panel);backdrop-filter:blur(18px);-webkit-backdrop-filte
   <div id="storyBody"></div>
 </div>
 
+<div id="lock" class="hidden"></div>
+<input type="file" id="photoIn" accept="image/*" class="hidden" onchange="setPhoto(this)">
 <div id="sheet" class="sheet hidden" onclick="if(event.target===this)closeSheet()"><div class="box" id="sheetBox"></div></div>
 <div id="toast"></div>
 <input type="file" id="storyIn" accept="image/*" class="hidden" onchange="postPhotoStory(this)">
@@ -243,7 +301,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const COLORS=['#ff7a45','#22d3a6','#8b5cf6','#f43f5e','#0ea5e9','#eab308','#10b981','#ec4899'];
 const colorOf=id=>COLORS[[...String(id)].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
-const avatar=(name,id,online,size)=>`<div class="av" style="background:${colorOf(id)};${size?`width:${size}px;height:${size}px`:''}">${esc((name||'?').trim()[0]||'?').toUpperCase()}${online?'<span class="dot"></span>':''}</div>`;
+const avatar=(name,id,online,size)=>{const p=(S.me&&id===S.me.id)?S.me:S.contacts[id];const ph=p&&p.photo,col=(p&&p.color)||colorOf(id),mood=p&&p.mood&&p.mood.e;
+  return `<div class="av" style="background:${ph?`url(${ph})`:col};${size?`width:${size}px;height:${size}px;font-size:${Math.round(size*.4)}px`:''}">${ph?'':esc((name||'?').trim()[0]||'?').toUpperCase()}${online?'<span class="dot"></span>':''}${mood&&(!size||size>=48)?`<span class="mood">${mood}</span>`:''}</div>`};
 const fmtT=ts=>new Date(ts).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
 const fmtD=ts=>{const d=new Date(ts),n=new Date();if(d.toDateString()===n.toDateString())return fmtT(ts);const y=new Date(n-864e5);if(d.toDateString()===y.toDateString())return'Yesterday';return d.toLocaleDateString()};
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)}
@@ -278,7 +337,7 @@ function connectTo(id){if(!peer||!peer.open||id===S.me.id)return;try{const c=pee
 function setupConn(c){
   c.on('open',()=>{
     conns[c.peer]=c;online[c.peer]=true;
-    c.send({t:'hello',name:S.me.name,about:S.me.about});
+    c.send(helloMsg());
     flushQueue(c.peer);shareStories(c.peer);refresh();
   });
   c.on('data',d=>onData(c.peer,d));
@@ -294,7 +353,7 @@ function ensureChat(id,name,group){
 function onData(from,d){
   if(!d||!d.t)return;
   if(d.t==='hello'){
-    const c=S.contacts[from]||(S.contacts[from]={id:from});c.name=d.name;c.about=d.about;
+    const c=S.contacts[from]||(S.contacts[from]={id:from});c.name=d.name;c.about=d.about;c.photo=d.photo||'';c.mood=d.mood||null;c.color=d.color||'';c.phone=d.phone||c.phone;c.deleted=false;
     const ch=ensureChat(from,d.name);if(!ch.group)ch.name=c.nick||d.name;save();refresh();return;
   }
   if(!S.contacts[from]){S.contacts[from]={id:from,name:from};}
@@ -304,8 +363,10 @@ function onData(from,d){
     else ch=ensureChat(from,S.contacts[from].nick||S.contacts[from].name);
     if(ch.msgs.find(x=>x.id===m.id))return;
     m.mine=false;m.from=from;m.recvAt=Date.now();ch.msgs.push(m);
+    if(m.kind==='buzz'&&Date.now()-m.ts<120000)doBuzz(ch.name);
+    if(m.kind==='gif')rememberGif(m.body);
     const open=curChat===ch.id&&!document.hidden;
-    sendTo(from,{t:'ack',id:m.id,s:open?'r':'d'});
+    sendTo(from,{t:'ack',id:m.id,s:open&&!S.settings.noRead?'r':'d'});
     if(!open){ch.unread=(ch.unread||0)+1;notify(ch,m)}
     save();refresh();return;
   }
@@ -323,6 +384,8 @@ function onData(from,d){
       save();refresh();break}}
     return;
   }
+  if(d.t==='bye'){const c=S.contacts[from];if(c){c.deleted=true;c.photo='';c.mood=null}save();refresh();return}
+  if(d.t==='vote'){for(const ch of Object.values(S.chats)){const m=ch.msgs.find(x=>x.id===d.id&&x.poll);if(m){m.poll.votes[from]=d.idx;save();refresh();break}}return}
   if(d.t==='callend'){if(call&&call.peer===from)endUI();return}
   if(d.t==='story'){if(!S.stories.find(s=>s.id===d.s.id)){S.stories.push({...d.s,from,seen:false});save();refresh()}return}
 }
@@ -372,7 +435,7 @@ async function sendOrRecord(){
     const st=await navigator.mediaDevices.getUserMedia({audio:true});
     rec=new MediaRecorder(st);recChunks=[];rec.ondataavailable=e=>recChunks.push(e.data);
     rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());const b=new Blob(recChunks,{type:rec.mimeType});rec=null;clearInterval(recTimer);$('#recInfo').textContent='';updSend();
-      if(Date.now()-recStart<700)return;const fr=new FileReader();fr.onload=()=>pushMsg('audio',fr.result,{dur:Math.round((Date.now()-recStart)/1000)});fr.readAsDataURL(b)};
+      if(Date.now()-recStart<700)return;const fr=new FileReader();fr.onload=()=>pushMsg('audio',fr.result,{dur:Math.round((Date.now()-recStart)/1000),fx:voiceFx});fr.readAsDataURL(b)};
     rec.start();recStart=Date.now();updSend();
     recTimer=setInterval(()=>{$('#recInfo').innerHTML=`<span class="rec">● Recording ${Math.floor((Date.now()-recStart)/1000)}s, tap ⏹ to send</span>`},300);
   }catch(e){toast('Microphone permission needed')}
@@ -397,7 +460,7 @@ let rhT;function renderHomeSoon(){clearTimeout(rhT);rhT=setTimeout(renderHome,50
 function refresh(){renderHomeSoon();if(curChat)renderChat()}
 function lastPreview(ch){const m=ch.msgs[ch.msgs.length-1];if(!m)return ch.group?'Group created':'Say hi 👋';
   if(ch._typing&&Date.now()-ch._typing<3000)return`<i style="color:var(--accent2)">typing…</i>`;
-  const p=m.deleted?'🚫 Message deleted':m.kind==='image'?(m.once?'<b class="gt">📸 Snap</b>':'📷 Photo'):m.kind==='audio'?'🎤 Voice message':esc(m.body);
+  const p=m.deleted?'🚫 Message deleted':m.kind==='sticker'?'🎨 Sticker':m.kind==='gif'?'🎞 GIF':m.kind==='poll'?'📊 '+esc(m.poll?.q||'Poll'):m.kind==='buzz'?'📳 Buzz!':m.kind==='image'?(m.once?'<b class="gt">📸 Snap</b>':'📷 Photo'):m.kind==='audio'?'🎤 Voice message':esc(m.body);
   return (m.mine?tick(m)+' ':(ch.group&&m.name?esc(m.name)+': ':''))+p}
 function tick(m){if(!m.mine)return'';return{p:'🕓',s:'<span class="tick">✓</span>',d:'<span class="tick">✓✓</span>',r:'<span class="tick r">✓✓</span>'}[m.st||'p']}
 function renderHome(){
@@ -406,8 +469,9 @@ function renderHome(){
     ensureChat(S.me.id,'Saved Messages');
     let chats=Object.values(S.chats).filter(c=>c.msgs.length||c.group||S.contacts[c.id]||c.id===S.me.id);
     if(q)chats=chats.filter(c=>c.name.toLowerCase().includes(q)||c.msgs.some(m=>m.kind==='text'&&m.body.toLowerCase().includes(q)));
+    if(q){const cm=Object.values(S.contacts).filter(c=>((c.nick||c.name||'')+' '+(c.phone||'')+' '+c.id).toLowerCase().includes(q));if(cm.length){L.innerHTML='<div class="sect">CONTACTS</div>'+cm.map(contactRow).join('')+'<div class="sect">CHATS</div>';}else L.innerHTML='';}
     chats.sort((a,b)=>(b.pinned-a.pinned)||((b.msgs.at(-1)?.ts||0)-(a.msgs.at(-1)?.ts||0)));
-    L.innerHTML=chats.map(c=>{const self=c.id===S.me.id;const last=c.msgs.at(-1);
+    const pre=q?L.innerHTML:'';L.innerHTML=pre+chats.map(c=>{const self=c.id===S.me.id;const last=c.msgs.at(-1);
       return`<div class="row" onclick="openChat('${c.id}')">${self?'<div class="av" style="background:var(--accent)">🔖</div>':avatar(c.name,c.id,!c.group&&online[c.id])}
       <div class="grow"><div class="t1"><span>${c.pinned?'📌 ':''}${esc(c.name)}${c.group?' <span class="sub">👥</span>':''}${c.muted?' 🔕':''}</span><small>${last?fmtD(last.ts):''}</small></div>
       <div class="t2"><span style="overflow:hidden;text-overflow:ellipsis">${lastPreview(c)}</span>${c.unread?`<span class="badge">${c.unread}</span>`:''}</div></div></div>`}).join('')
@@ -424,14 +488,17 @@ function renderHome(){
   }else if(curTab==='calls'){
     L.innerHTML=S.calls.slice().reverse().map(c=>{const ct=S.contacts[c.peer];return`<div class="row"><div>${avatar(ct?.nick||ct?.name,c.peer)}</div><div class="grow"><div class="t1">${esc(ct?.nick||ct?.name||c.peer)}</div><div class="t2"><span style="color:${c.missed?'#ff3b5c':'var(--muted)'}">${c.out?'↗':'↙'} ${c.missed?'Missed':c.out?'Outgoing':'Incoming'} ${c.video?'video':'voice'}${c.dur?' · '+fmtDur(c.dur):''} · ${fmtD(c.ts)}</span></div></div><button class="ib" onclick="callPeer('${c.peer}',${c.video})">${c.video?'📹':'📞'}</button></div>`}).join('')||'<div class="empty"><span class="big">📞</span><b>No calls yet</b><br>Tap 📞 to voice or video call a friend.</div>';
   }else{
-    L.innerHTML=`<div style="text-align:center;padding:18px 10px 4px"><div style="display:inline-block;filter:drop-shadow(0 8px 24px rgba(255,62,165,.4))">${avatar(S.me.name,S.me.id,false,96)}</div><h2 style="margin:12px 0 2px">${esc(S.me.name)}</h2><div class="sub">${esc(S.me.about||'')}</div></div>
-    <div class="idcard"><div style="font-size:12px;opacity:.85;font-weight:700;letter-spacing:1px">MY BAATEIN ID</div><b>${S.me.id}</b><div style="display:flex;gap:8px;margin-top:12px"><button class="chip" style="background:rgba(255,255,255,.2);color:#fff;border:0" onclick="copyId()">📋 Copy</button><button class="chip" style="background:rgba(255,255,255,.2);color:#fff;border:0" onclick="shareId()">📤 Share with friends</button></div></div>
+    L.innerHTML=`<div class="banner" style="background:${BANNERS[S.me.banner||0]};margin:8px 4px -60px"></div><div style="text-align:center;padding:18px 10px 4px"><div style="display:inline-block;filter:drop-shadow(0 8px 24px rgba(255,62,165,.4))">${avatar(S.me.name,S.me.id,false,96)}</div><h2 style="margin:12px 0 2px">${esc(S.me.name)}</h2><div class="sub">${esc(S.me.about||'')}</div></div>
+    <div class="idcard"><div style="font-size:12px;opacity:.85;font-weight:700;letter-spacing:1px">ADD ME ON BAATEIN</div><b>${esc(S.me.phone||S.me.id)}</b>${S.me.mood?`<div style="margin-top:4px;font-weight:600">${S.me.mood.e} ${esc(S.me.mood.t)}</div>`:''}<div style="display:flex;gap:8px;margin-top:12px"><button class="chip" style="background:rgba(255,255,255,.2);color:#fff;border:0" onclick="copyId()">📋 Copy number</button><button class="chip" style="background:rgba(255,255,255,.2);color:#fff;border:0" onclick="shareId()">📤 Share with friends</button></div></div>
     <div class="menu">
     <button onclick="profileSheet()">✏️ Edit profile</button>
     <button onclick="openChat('${S.me.id}')">🔖 Saved messages</button>
     <button onclick="newGroupSheet()">👥 New group</button>
-    <button onclick="themeSheet()">🎨 Theme & wallpaper</button>
-    <button onclick="aboutSheet()">ℹ️ About Baatein</button></div>`;
+    <button onclick="contactsSheet()">📇 Contacts</button>
+    <button onclick="themeSheet()">🎨 Appearance & text size</button>
+    <button onclick="privacySheet()">🔒 Privacy, app lock & account</button>
+    <button onclick="aboutSheet()">ℹ️ About Baatein</button>
+    <button class="danger" onclick="deleteAccountSheet()">🗑 Delete account</button></div>`;
   }
 }
 const fmtDur=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
@@ -441,53 +508,101 @@ function openSearch(){$('#searchBar').classList.toggle('hidden');$('#searchIn').
 /* ---------- Sheets ---------- */
 function sheet(h){$('#sheetBox').innerHTML=h;$('#sheet').classList.remove('hidden')}
 function closeSheet(){$('#sheet').classList.add('hidden')}
-function newChatSheet(){sheet(`<h3>New chat</h3>
-  <p class="sub">Your Baatein ID: <b style="color:var(--accent)">${S.me.id}</b> <button class="chip" onclick="copyId()">Copy</button> <button class="chip" onclick="shareId()">Share</button></p>
-  <input id="addId" placeholder="Friend's Baatein ID (e.g. bc-ab12cd)" autocapitalize="off">
-  <input id="addNick" placeholder="Name to save (optional)" style="margin-top:8px">
-  <button class="btn" onclick="addContact()">Add & chat</button>
-  <button class="btn alt" onclick="newGroupSheet()">👥 New group</button>`)}
-function addContact(){let id=$('#addId').value.trim().toLowerCase();if(!id)return;if(!id.startsWith('bc-'))id='bc-'+id;if(id===S.me.id)return toast("That's your own ID");
-  const nick=$('#addNick').value.trim();S.contacts[id]=S.contacts[id]||{id,name:nick||id};if(nick)S.contacts[id].nick=nick;
-  ensureChat(id,nick||S.contacts[id].name);save();closeSheet();connectTo(id);openChat(id)}
+function newChatSheet(){const cs=Object.values(S.contacts).filter(c=>c.id!==S.me.id);sheet(`<h3>New chat</h3>
+  <div class="menu"><button onclick="pickPhoneContact()">📇 Pick from phone contacts</button><button onclick="newGroupSheet()">👥 New group</button><button onclick="shareId()">📤 Invite a friend to Baatein</button></div>
+  <div class="lbl">ADD BY PHONE NUMBER</div>
+  <div class="ph"><input id="addCc" value="+91" type="tel"><input id="addPhone" type="tel" placeholder="Friend's mobile number"></div>
+  <input id="addNick" placeholder="Save as (name)" style="margin-top:8px">
+  <button class="btn" onclick="addContact()">Start chat 💬</button>
+  <div class="lbl">MY CONTACTS (${cs.length})</div>
+  <input id="cSearch" placeholder="🔍 Search contacts by name or number" oninput="filterContacts()">
+  <div id="cList">${cs.map(contactRow).join('')||'<p class="sub">No contacts yet</p>'}</div>`)}
+function contactRow(c){return`<div class="row" onclick="closeSheet();ensureChat('${c.id}','${esc(c.nick||c.name).replace(/'/g,'')}');openChat('${c.id}')">${avatar(c.nick||c.name,c.id,online[c.id])}<div class="grow"><div class="t1">${esc(c.nick||c.name||c.id)}</div><div class="t2">${c.deleted?'Account deleted':esc(c.phone||phoneOf(c.id))}${c.mood?' · '+c.mood.e+' '+esc(c.mood.t||''):''}</div></div></div>`}
+function filterContacts(){const q=$('#cSearch').value.toLowerCase();$('#cList').innerHTML=Object.values(S.contacts).filter(c=>c.id!==S.me.id&&((c.nick||c.name||'')+' '+(c.phone||phoneOf(c.id))).toLowerCase().includes(q)).map(contactRow).join('')||'<p class="sub">No match</p>'}
+function normPhone(cc,num){let d=(String(cc||'')+String(num||'')).replace(/\D/g,'');const n=String(num||'').replace(/\D/g,'');if(String(num||'').trim().startsWith('+'))d=n;else if(n.length>10&&n.startsWith('0'))d=String(cc).replace(/\D/g,'')+n.replace(/^0+/,'');return d.length>=11&&d.length<=15?d:null}
+const idOfPhone=d=>'bt-'+d;
+const phoneOf=id=>id&&id.startsWith('bt-')?'+'+id.slice(3):id;
+function addContact(cc,num,name){cc=cc??$('#addCc').value;num=num??$('#addPhone').value;name=name??$('#addNick').value.trim();
+  const d=normPhone(cc,num);if(!d)return toast('Enter a valid mobile number');const id=idOfPhone(d);if(id===S.me.id)return toast("That's your own number 🙂");
+  S.contacts[id]=S.contacts[id]||{id,name:name||'+'+d};S.contacts[id].phone='+'+d;if(name)S.contacts[id].nick=name;
+  ensureChat(id,name||S.contacts[id].name);save();closeSheet();connectTo(id);openChat(id);if(!online[id])toast('Added! They need Baatein installed with this number')}
+function pickPhoneContact(){try{Android.pickContact()}catch(e){toast('Contact picker works in the Android app')}}
+window.onContactPicked=(name,number)=>{const n=String(number).replace(/[^\d+]/g,'');addContact('+91',n,name)};
 function newGroupSheet(){const cs=Object.values(S.contacts);if(!cs.length)return toast('Add some friends first');
   sheet(`<h3>New group</h3><input id="gName" placeholder="Group name"><div style="margin-top:10px">${cs.map(c=>`<label class="row" style="padding:10px 4px"><input type="checkbox" class="check" value="${c.id}">${avatar(c.nick||c.name,c.id)}<span class="grow">${esc(c.nick||c.name)}</span></label>`).join('')}</div><button class="btn" onclick="createGroup()">Create group</button>`)}
 function createGroup(){const name=$('#gName').value.trim()||'New group';const mem=[...document.querySelectorAll('#sheetBox .check:checked')].map(x=>x.value);if(!mem.length)return toast('Pick at least one friend');
   const g={id:'g-'+uid(),name,members:[S.me.id,...mem],admin:S.me.id};ensureChat(g.id,name,g);save();closeSheet();openChat(g.id);
   pushMsg('text',`${S.me.name} created group "${name}"`,{sys:true})}
-function copyId(){navigator.clipboard?.writeText(S.me.id);try{Android.copy(S.me.id)}catch(e){}toast('ID copied')}
-function shareId(){const t=`Chat with me on Baatein! My ID: ${S.me.id}`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{Android.share(t)}catch(e){copyId()}}}
+function copyId(){const t=S.me.phone||S.me.id;navigator.clipboard?.writeText(t);try{Android.copy(t)}catch(e){}toast('Number copied')}
+function shareId(){const t=`Let's chat on Baatein 💬 Add me with my number ${S.me.phone||S.me.id}`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{Android.share(t)}catch(e){copyId()}}}
 function homeMenu(){sheet(`<div class="menu">
-  <button onclick="profileSheet()">👤 Profile & my ID</button>
+  <button onclick="profileSheet()">👤 Edit profile</button>
+  <button onclick="contactsSheet()">📇 Contacts</button>
   <button onclick="newGroupSheet()">👥 New group</button>
   <button onclick="openChat('${S.me.id}');closeSheet()">🔖 Saved messages</button>
-  <button onclick="themeSheet()">🎨 Theme & wallpaper</button>
+  <button onclick="themeSheet()">🎨 Appearance</button>
+  <button onclick="privacySheet()">🔒 Privacy & account</button>
   <button onclick="aboutSheet()">ℹ️ About Baatein</button></div>`)}
-function profileSheet(){sheet(`<h3>Profile</h3><div style="display:flex;justify-content:center;margin-bottom:12px">${avatar(S.me.name,S.me.id,false,90)}</div>
-  <input id="pName" value="${esc(S.me.name)}" placeholder="Name"><input id="pAbout" value="${esc(S.me.about||'')}" placeholder="About" style="margin-top:8px">
-  <p>Your ID: <b style="color:var(--accent)">${S.me.id}</b></p><button class="chip" onclick="copyId()">Copy ID</button> <button class="chip" onclick="shareId()">Share ID</button>
-  <button class="btn" onclick="S.me.name=$('#pName').value.trim()||S.me.name;S.me.about=$('#pAbout').value;save();Object.keys(conns).forEach(id=>sendTo(id,{t:'hello',name:S.me.name,about:S.me.about}));closeSheet();renderHome()">Save</button>`)}
-function themeSheet(){const walls=['','#1a1033','#0b2b26','#2b1020','#10223b','#f3efe6'];sheet(`<h3>Theme</h3>
-  <button class="btn ${S.settings.theme==='dark'?'':'alt'}" onclick="setTheme('dark')">🌙 Dark</button><button class="btn ${S.settings.theme==='light'?'':'alt'}" onclick="setTheme('light')">☀️ Light</button>
-  <h3 style="margin-top:18px">Chat wallpaper</h3>${walls.map(w=>`<span class="swatch" style="background:${w||'var(--bg)'}" onclick="S.settings.wall='${w}';applyTheme();save()"></span>`).join('')}`)}
+function contactsSheet(){newChatSheet()}
+const MOODS=[['😊','Happy'],['😎','Chilling'],['📚','Studying'],['💼','At work'],['🏏','Watching cricket'],['🎮','Gaming'],['😴','Sleeping'],['🚗','Travelling'],['🍿','Movie time'],['🏋️','Gym'],['🎧','Music'],['🤒','Not well']];
+const PCOLORS=['#ff3ea5','#8b3dff','#22b8e6','#ff7a45','#20c997','#f43f5e','#eab308','#6366f1'];
+const BANNERS=['linear-gradient(120deg,#ff3ea5,#a43dff,#22e1ff)','linear-gradient(120deg,#ff7a45,#ff3ea5)','linear-gradient(120deg,#22e1ff,#20c997)','linear-gradient(120deg,#8b3dff,#1e1b4b)','linear-gradient(120deg,#f59e0b,#ef4444)','linear-gradient(120deg,#0ea5e9,#6366f1)'];
+let draft=null;
+function profileSheet(){if(!draft)keep={};draft=draft||{photo:S.me.photo||'',color:S.me.color||'',banner:S.me.banner||0,mood:S.me.mood||null};
+  sheet(`<h3>Edit profile</h3>
+  <div class="banner" style="background:${BANNERS[draft.banner]}"></div>
+  <div style="text-align:center;position:relative" onclick="$('#photoIn').click()"><div style="display:inline-block;border:4px solid var(--card);border-radius:38px">${draftAvatar()}</div><div class="sub" style="margin-top:4px">📷 Tap to change photo</div></div>
+  ${draft.photo?`<button class="chip" style="display:block;margin:6px auto" onclick="draft.photo='';profileSheet()">Remove photo</button>`:''}
+  <div class="lbl">NAME</div><input id="pName" value="${esc(keep.n??S.me.name)}" maxlength="30">
+  <div class="lbl">BIO</div><input id="pAbout" value="${esc(keep.a??(S.me.about||''))}" maxlength="120" placeholder="Something about you">
+  <div class="lbl">MOOD STATUS</div><div style="display:flex;flex-wrap:wrap;gap:6px">${MOODS.map((m,k)=>`<button class="chip ${draft.mood&&draft.mood.e===m[0]?'on':''}" onclick="draft.mood=draft.mood&&draft.mood.e==='${m[0]}'?null:{e:'${m[0]}',t:'${m[1]}'};keepFields();profileSheet()">${m[0]} ${m[1]}</button>`).join('')}</div>
+  <div class="lbl">AVATAR COLOUR</div><div class="colors">${PCOLORS.map(c=>`<span class="${draft.color===c?'sel':''}" style="background:${c}" onclick="draft.color='${c}';keepFields();profileSheet()"></span>`).join('')}</div>
+  <div class="lbl">PROFILE BANNER</div><div class="colors">${BANNERS.map((b,k)=>`<span class="${draft.banner===k?'sel':''}" style="background:${b};width:54px" onclick="draft.banner=${k};keepFields();profileSheet()"></span>`).join('')}</div>
+  <div class="lbl">PHONE NUMBER</div><p style="margin:0">${esc(S.me.phone||'Not set')}</p>
+  <button class="btn" onclick="saveProfile()">Save profile</button>
+  <button class="btn alt" onclick="draft=null;closeSheet()">Cancel</button>`)}
+let keep={};function keepFields(){keep={n:$('#pName').value,a:$('#pAbout').value}}
+function draftAvatar(){const sv={photo:S.me.photo,color:S.me.color,mood:S.me.mood};Object.assign(S.me,{photo:draft.photo,color:draft.color,mood:draft.mood});const h=avatar($('#pName')?.value||S.me.name,S.me.id,false,100);Object.assign(S.me,sv);return h}
+async function setPhoto(inp){const f=inp.files[0];inp.value='';if(!f)return;const d=await squareImg(f,256);draft=draft||{photo:'',color:S.me.color||'',banner:S.me.banner||0,mood:S.me.mood||null};draft.photo=d;keepFields();profileSheet()}
+function squareImg(file,size){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const img=new Image();img.onload=()=>{const m=Math.min(img.width,img.height),c=document.createElement('canvas');c.width=c.height=size;c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,size,size);r(c.toDataURL('image/jpeg',.8))};img.src=fr.result};fr.readAsDataURL(file)})}
+function saveProfile(){S.me.name=$('#pName').value.trim()||S.me.name;S.me.about=$('#pAbout').value.trim();Object.assign(S.me,{photo:draft.photo,color:draft.color,banner:draft.banner,mood:draft.mood});draft=null;save();broadcastProfile();closeSheet();renderHome();toast('Profile updated ✨')}
+function helloMsg(){return{t:'hello',name:S.me.name,about:S.me.about,photo:S.me.photo||'',mood:S.me.mood||null,color:S.me.color||'',phone:S.me.phone||''}}
+function broadcastProfile(){Object.keys(conns).forEach(id=>sendTo(id,helloMsg()))}
+const CHAT_THEMES=['linear-gradient(135deg,#ff3ea5,#8b3dff)','linear-gradient(135deg,#22b8e6,#6366f1)','linear-gradient(135deg,#ff7a45,#f43f5e)','linear-gradient(135deg,#20c997,#0ea5e9)','linear-gradient(135deg,#8b3dff,#4c1d95)','linear-gradient(135deg,#f59e0b,#ef4444)'];
+function themeSheet(){const walls=['','#1a1033','#0b2b26','#2b1020','#10223b','#f3efe6','linear-gradient(160deg,#2a0f45,#0a2540)','linear-gradient(160deg,#3b0a2a,#0a0720)'];const fs=S.settings.fs||15;sheet(`<h3>Appearance</h3>
+  <div style="display:flex;gap:8px"><button class="btn ${S.settings.theme==='dark'?'':'alt'}" onclick="setTheme('dark')">🌙 Dark</button><button class="btn ${S.settings.theme==='light'?'':'alt'}" onclick="setTheme('light')">☀️ Light</button></div>
+  <div class="lbl">CHAT WALLPAPER</div>${walls.map(w=>`<span class="swatch" style="background:${w||'var(--bg)'}" onclick="S.settings.wall='${w}';applyTheme();save()"></span>`).join('')}
+  <div class="lbl">TEXT SIZE · ${fs}px</div><input type="range" min="13" max="21" value="${fs}" oninput="S.settings.fs=+this.value;applyTheme();save();this.parentNode.querySelectorAll('.lbl')[1].textContent='TEXT SIZE · '+this.value+'px'" style="padding:0;accent-color:var(--accent)">
+  <div class="m me" style="margin:12px 0 0 auto;width:fit-content;font-size:${fs}px">Preview: Kya haal hai? 😄</div>`)}
+function privacySheet(){sheet(`<h3>Privacy & security</h3>
+  <label class="toggle">Send read receipts (blue ticks)<input type="checkbox" ${S.settings.noRead?'':'checked'} onchange="S.settings.noRead=!this.checked;save()"></label>
+  <label class="toggle">App lock with PIN 🔒<input type="checkbox" ${S.settings.pin?'checked':''} onchange="this.checked?setPinFlow():(S.settings.pin=null,save(),toast('App lock off'))"></label>
+  <div class="lbl">DANGER ZONE</div>
+  <div class="menu"><button class="danger" onclick="deleteAccountSheet()">🗑 Delete my account</button></div>`)}
+function deleteAccountSheet(){sheet(`<h3 class="danger">Delete account?</h3><p class="sub" style="font-size:14px;line-height:1.6">This permanently deletes your profile, all chats, stories, calls and contacts from this phone. Friends will see "Account deleted". This cannot be undone.</p>
+  <input id="delConf" placeholder='Type DELETE to confirm' autocapitalize="characters"><button class="btn red" onclick="deleteAccount()">Delete my account forever</button><button class="btn alt" onclick="closeSheet()">Cancel</button>`)}
+async function deleteAccount(){if($('#delConf').value.trim().toUpperCase()!=='DELETE')return toast('Type DELETE to confirm');
+  Object.keys(conns).forEach(id=>sendTo(id,{t:'bye'}));await new Promise(r=>setTimeout(r,800));
+  try{peer&&peer.destroy()}catch(e){}clearTimeout(saveT);S={me:null,contacts:{},chats:{},stories:[],calls:[],settings:{theme:'dark',wall:''}};await IDB.set('state',null);toast('Account deleted');setTimeout(()=>location.reload(),900)}
 function setTheme(t){S.settings.theme=t;applyTheme();save();themeSheet()}
-function applyTheme(){document.body.classList.toggle('light',S.settings.theme==='light');document.documentElement.style.setProperty('--wall',S.settings.wall||'var(--bg)')}
-function aboutSheet(){sheet(`<h3>Baatein 💬</h3><p class="sub" style="font-size:14px;line-height:1.6">Peer-to-peer messaging: messages, photos, voice notes and calls go directly between phones, encrypted in transit by WebRTC (DTLS/SRTP). Nothing is stored on a server, and your chats live only on this device.<br><br>Messages to an offline friend wait (🕓) and are delivered the next time you are both online.</p><button class="btn" onclick="closeSheet()">OK</button>`)}
+function applyTheme(){document.documentElement.style.setProperty('--fs',(S.settings.fs||15)+'px');document.body.classList.toggle('light',S.settings.theme==='light');document.documentElement.style.setProperty('--wall',S.settings.wall||'transparent')}
+function aboutSheet(){sheet(`<h3>Baatein 💬</h3><p class="sub" style="font-size:14px;line-height:1.6">Peer-to-peer messaging: messages, photos, voice notes and calls go directly between phones, encrypted in transit by WebRTC (DTLS/SRTP). Nothing is stored on a server, and your chats live only on this device.<br><br>Friends find you by your phone number. Messages to an offline friend wait (🕓) and are delivered the next time you are both online.</p><button class="btn" onclick="closeSheet()">OK</button>`)}
 
 /* ---------- Chat view ---------- */
 function openChat(id){curChat=id;const ch=S.chats[id];ch.unread=0;ttl=ch.ttl||0;updTtl();
   $('#chat').classList.remove('hidden');$('#home').classList.add('hidden');
   const self=id===S.me.id;$('#vcBtn').classList.toggle('hidden',self||!!ch.group);$('#acBtn').classList.toggle('hidden',self||!!ch.group);
-  ch.msgs.filter(m=>!m.mine&&!m._readSent).forEach(m=>{m._readSent=true;sendTo(m.from,{t:'ack',id:m.id,s:'r'})});
+  if(!S.settings.noRead)ch.msgs.filter(m=>!m.mine&&!m._readSent).forEach(m=>{m._readSent=true;sendTo(m.from,{t:'ack',id:m.id,s:'r'})});
   save();renderChat(true);history.pushState({c:1},'')}
-function closeChat(){curChat=null;setReply(null);editing=null;$('#chat').classList.add('hidden');$('#home').classList.remove('hidden');renderHome()}
+function closeChat(){closePanel();curChat=null;setReply(null);editing=null;$('#chat').classList.add('hidden');$('#home').classList.remove('hidden');renderHome()}
 window.addEventListener('popstate',()=>{if(!$('#sheet').classList.contains('hidden'))closeSheet();else if(curChat)closeChat()});
 function renderChat(scroll){
   const ch=S.chats[curChat];if(!ch)return;const self=ch.id===S.me.id;
   $('#chatAv').innerHTML=self?'<div class="av" style="background:var(--accent);width:40px;height:40px">🔖</div>':avatar(ch.name,ch.id,!ch.group&&online[ch.id],40);
   $('#chatName').textContent=ch.name;
   const typing=ch._typing&&Date.now()-ch._typing<3000;
-  $('#chatStatus').textContent=self?'Notes to yourself':typing?(ch.group?ch._typer+' is typing…':'typing…'):ch.group?ch.group.members.map(id=>id===S.me.id?'You':(S.contacts[id]?.nick||S.contacts[id]?.name||id)).join(', '):online[ch.id]?'online':'offline · messages will be delivered when online';
+  $('#chatStatus').textContent=self?'Notes to yourself':typing?(ch.group?ch._typer+' is typing…':'typing…'):ch.group?ch.group.members.map(id=>id===S.me.id?'You':(S.contacts[id]?.nick||S.contacts[id]?.name||id)).join(', '):S.contacts[ch.id]?.deleted?'Account deleted':(online[ch.id]?'online':'offline')+(S.contacts[ch.id]?.mood?' · '+S.contacts[ch.id].mood.e+' '+(S.contacts[ch.id].mood.t||''):'');
+  $('#msgs').style.setProperty('--me',CHAT_THEMES[ch.theme||0]);
   const box=$('#msgs');const atBottom=box.scrollHeight-box.scrollTop-box.clientHeight<120;
   let lastDay='';
   box.innerHTML=ch.msgs.map(m=>{
@@ -498,10 +613,16 @@ function renderChat(scroll){
     else if(m.once&&!m.mine)body=m.opened?`<div class="snapbox opened"><span class="sq"></span>Opened</div>`:`<div class="snapbox" onclick="event.stopPropagation();openOnce('${m.id}')"><span class="sq">${m.kind==='image'?'📸':'🎤'}</span>Tap to view ${m.kind==='image'?'snap':'voice snap'}</div>`;
     else if(m.once&&m.mine)body=`<div class="snapbox ${m.openedByThem?'opened':''}"><span class="sq">${m.kind==='image'?'📸':'🎤'}</span>${m.openedByThem?'Opened':'Delivered snap'}</div>`;
     else if(m.kind==='image')body=`<img src="${m.body}" onclick="event.stopPropagation();viewImg('${m.id}')">`;
-    else if(m.kind==='audio')body=`<audio controls src="${m.body}" onclick="event.stopPropagation()"></audio>`;
+    else if(m.kind==='audio')body=`${m.fx&&m.fx!=='normal'?`<div class="sub" style="color:inherit;opacity:.8">${FX[m.fx].n}</div>`:''}<audio controls src="${m.body}" data-rate="${m.fx?FX[m.fx].r:1}" onplay="fxPlay(this)" onclick="event.stopPropagation()"></audio>`;
+    else if(m.kind==='sticker')body=stickerHTML(m.body);
+    else if(m.kind==='gif')body=`<img src="${m.body}" style="border-radius:16px">`;
+    else if(m.kind==='poll')body=pollHTML(m);
+    else if(m.kind==='buzz')body=`<div class="buzz">📳 ${m.mine?'You sent a Buzz!':'Buzz! '+esc(m.name||'')+' wants your attention'}</div>`;
+    else if(isBigEmoji(m.body))body=`<span class="e">${esc(m.body)}</span>`;
     else body=linkify(esc(m.body));
     const reacts=m.reacts?Object.values(m.reacts).join(''):'';
-    return h+`<div class="m ${m.mine?'me':'them'} ${m.deleted?'del':''}" onclick="msgMenu('${m.id}')">${ch.group&&!m.mine?`<div class="who">${esc(m.name||'')}</div>`:''}${m.reply?`<div class="reply"><b>${esc(m.reply.name)}</b><br>${esc(m.reply.txt)}</div>`:''}${body}
+    const xc=m.kind==='sticker'?'stk':(m.kind==='text'&&!m.deleted&&isBigEmoji(m.body))?'bigemo':'';
+    return h+`<div class="m ${m.mine?'me':'them'} ${m.deleted?'del':''} ${xc}" onclick="msgMenu('${m.id}')">${ch.group&&!m.mine?`<div class="who">${esc(m.name||'')}</div>`:''}${m.reply?`<div class="reply"><b>${esc(m.reply.name)}</b><br>${esc(m.reply.txt)}</div>`:''}${body}
       <div class="meta">${m.ttl?'⏱':''}${m.starred?'⭐':''}${m.edited?'edited ·':''} ${fmtT(m.ts)} ${tick(m)}</div>${reacts?`<div style="position:absolute;bottom:-12px;${m.mine?'left':'right'}:8px;background:var(--card);border-radius:10px;padding:0 4px;font-size:13px">${reacts}</div>`:''}</div>${reacts?'<div style="height:10px"></div>':''}`}).join('')||'<div class="empty">No messages here yet.<br>Messages are end-to-end peer-to-peer 🔒</div>';
   if(scroll||atBottom)box.scrollTop=box.scrollHeight;
 }
@@ -535,7 +656,7 @@ function chatMenu(){const ch=S.chats[curChat];sheet(`<div class="menu">
   <button onclick="S.chats[curChat].pinned=!S.chats[curChat].pinned;save();closeSheet();toast('Done')">📌 ${ch.pinned?'Unpin':'Pin'} chat</button>
   <button onclick="S.chats[curChat].muted=!S.chats[curChat].muted;save();closeSheet();toast('Done')">🔕 ${ch.muted?'Unmute':'Mute'}</button>
   <button onclick="starredSheet()">⭐ Starred messages</button>
-  <button onclick="themeSheet()">🎨 Wallpaper</button>
+  <button onclick="chatThemeSheet()">🎨 Chat colour</button>
   <button onclick="S.chats[curChat].msgs=[];save();closeSheet();renderChat()" style="color:#e5484d">🧹 Clear chat</button></div>`)}
 function starredSheet(){const ms=S.chats[curChat].msgs.filter(m=>m.starred);sheet(`<h3>Starred</h3>${ms.map(m=>`<div class="row"><div class="grow">${m.kind==='text'?esc(m.body):'📎 '+m.kind}<div class="sub">${fmtD(m.ts)}</div></div></div>`).join('')||'<p class="sub">Nothing starred</p>'}`)}
 function chatInfo(){const ch=S.chats[curChat];if(ch.id===S.me.id)return;
@@ -543,8 +664,6 @@ function chatInfo(){const ch=S.chats[curChat];if(ch.id===S.me.id)return;
   else{const c=S.contacts[ch.id]||{};sheet(`<div style="display:flex;justify-content:center">${avatar(ch.name,ch.id,false,90)}</div><h3 style="text-align:center;margin-top:10px">${esc(ch.name)}</h3><p class="sub" style="text-align:center">${esc(c.about||'')}<br>ID: ${ch.id}</p>
    <input id="nick" placeholder="Rename contact" value="${esc(c.nick||'')}"><button class="btn" onclick="S.contacts['${ch.id}'].nick=$('#nick').value.trim();S.chats['${ch.id}'].name=$('#nick').value.trim()||S.contacts['${ch.id}'].name;save();closeSheet();renderChat()">Save</button>
    <button class="btn alt" onclick="startCall(false)">📞 Voice call</button><button class="btn alt" onclick="startCall(true)">📹 Video call</button>`)}}
-function pickEmoji(){const E='😀😂🥹😍😘😎🤔😴😭😡👍👎🙏👏🙌💪🔥✨🎉❤️💔💯✅❌👀🤝🥳😇🤣😅😜🤗🤩😬🙄😱🤯🫶💬📞🎂🌹☕🍕🏏🇮🇳'.match(/\p{Extended_Pictographic}(️)?|\p{Regional_Indicator}{2}/gu);
-  sheet(`<div style="display:flex;flex-wrap:wrap;gap:6px;font-size:30px">${E.map(e=>`<button onclick="$('#msgIn').value+='${e}';updSend()">${e}</button>`).join('')}</div>`)}
 
 /* ---------- Stories ---------- */
 function newStory(){sheet(`<h3>New story</h3><p class="sub">Your friends can see it for 24 hours.</p>
@@ -648,16 +767,97 @@ async function flipCam(){facing=facing==='user'?'environment':'user';try{const n
   const sender=call.peerConnection.getSenders().find(s=>s.track&&s.track.kind==='video');await sender.replaceTrack(nt);localStream.getVideoTracks().forEach(t=>{t.stop();localStream.removeTrack(t)});localStream.addTrack(nt);$('#localV').srcObject=localStream}catch(e){toast('Could not switch camera')}}
 let ringCtx,ringInt;function ringtone(on,back){try{if(on){if(ringCtx)return;ringCtx=new AudioContext();ringInt=setInterval(()=>{const o=ringCtx.createOscillator(),g=ringCtx.createGain();o.frequency.value=back?440:660;o.connect(g);g.connect(ringCtx.destination);g.gain.setValueAtTime(.2,ringCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ringCtx.currentTime+.8);o.start();o.stop(ringCtx.currentTime+.8)},1200)}else{clearInterval(ringInt);ringInt=null;ringCtx&&ringCtx.close();ringCtx=null}}catch(e){}}
 
+/* ---------- Emoji / Stickers / GIF panel ---------- */
+const EMO={'🕘':'','😀':'😀😃😄😁😆🥹😅😂🤣🥲☺️😊😇🙂🙃😉😌😍🥰😘😗😙😚😋😛😝😜🤪🤨🧐🤓😎🥸🤩🥳🙂‍↔️😏😒😞😔😟😕🙁☹️😣😖😫😩🥺😢😭😮‍💨😤😠😡🤬🤯😳🥵🥶😱😨😰😥😓🫣🤗🫡🤔🫢🤭🤫🤥😶🫥😐😑😬🙄😯😦😧😮😲🥱😴🤤😪😵🤐🥴🤢🤮🤧😷🤒🤕🤑🤠😈👿👹👺🤡💩👻💀👽🤖🎃😺😸😹😻😼😽🙀😿😾',
+'👋':'👋🤚🖐✋🖖👌🤌🤏✌️🤞🫰🤟🤘🤙👈👉👆🖕👇☝️🫵👍👎✊👊🤛🤜👏🙌🫶👐🤲🤝🙏✍️💅🤳💪🦾🦵🦶👂🦻👃🧠🫀🫁🦷🦴👀👁👅👄🫦💋👶🧒👦👧🧑👱👨🧔👩🧓👴👵🙍🙎🙅🙆💁🙋🧏🙇🤦🤷👮🕵️💂🥷👷🫅🤴👸👳👲🧕🤵👰🤰🤱👼🎅🤶🦸🦹🧙🧚🧛🧜🧝🧞🧟💆💇🚶🧍🧎🏃💃🕺👯🧖🧗🤸🏌️🏇⛷🏂🏋️🤼🤽🤾🤺⛹️🏊🚣🧘🛀🛌👭👫👬💏💑👪',
+'❤️':'❤️🧡💛💚💙💜🖤🤍🤎💔❤️‍🔥❤️‍🩹❣️💕💞💓💗💖💘💝💟☮️✝️☪️🕉☸️✡️🔯🪯☯️☦️🛐⛎♈♉♊♋♌♍♎♏♐♑♒♓🆔⚛️🉑☢️☣️📴📳🈶🈚🈸🈺🈷️✴️🆚💮🉐㊙️㊗️🈴🈵🈹🈲🅰️🅱️🆎🆑🅾️🆘❌⭕🛑⛔📛🚫💯💢♨️🚷🚯🚳🚱🔞📵🚭❗❕❓❔‼️⁉️🔅🔆〽️⚠️🚸🔱⚜️🔰♻️✅🈯💹❇️✳️❎🌐💠Ⓜ️🌀💤',
+'🐶':'🐶🐱🐭🐹🐰🦊🐻🐼🐻‍❄️🐨🐯🦁🐮🐷🐸🐵🙈🙉🙊🐒🐔🐧🐦🐤🐣🐥🦆🦅🦉🦇🐺🐗🐴🦄🐝🪱🐛🦋🐌🐞🐜🪰🪲🪳🦟🦗🕷🦂🐢🐍🦎🦖🦕🐙🦑🦐🦞🦀🐡🐠🐟🐬🐳🐋🦈🦭🐊🐅🐆🦓🦍🦧🦣🐘🦛🦏🐪🐫🦒🦘🦬🐃🐂🐄🐎🐖🐏🐑🦙🐐🦌🐕🐩🦮🐈🐓🦃🦤🦚🦜🦢🦩🕊🐇🦝🦨🦡🦫🦦🦥🐁🐀🐿🦔🌵🎄🌲🌳🌴🪵🌱🌿☘️🍀🎍🪴🎋🍃🍂🍁🍄🐚🪨🌾💐🌷🌹🥀🌺🌸🌼🌻🌞🌝🌛🌜🌚🌕🌖🌗🌘🌑🌒🌓🌔🌙🌎🌍🌏🪐💫⭐🌟✨⚡☄️💥🔥🌪🌈☀️🌤⛅🌥☁️🌦🌧⛈🌩🌨❄️☃️⛄🌬💨💧💦☔☂️🌊🌫',
+'🍕':'🍏🍎🍐🍊🍋🍌🍉🍇🍓🫐🍈🍒🍑🥭🍍🥥🥝🍅🍆🥑🥦🥬🥒🌶🫑🌽🥕🫒🧄🧅🥔🍠🥐🥯🍞🥖🥨🧀🥚🍳🧈🥞🧇🥓🥩🍗🍖🦴🌭🍔🍟🍕🫓🥪🥙🧆🌮🌯🫔🥗🥘🫕🥫🍝🍜🍲🍛🍣🍱🥟🦪🍤🍙🍚🍘🍥🥠🥮🍢🍡🍧🍨🍦🥧🧁🍰🎂🍮🍭🍬🍫🍿🍩🍪🌰🥜🍯🥛🍼🫖☕🍵🧃🥤🧋🍶🍺🍻🥂🍷🥃🍸🍹🧉🍾🧊🥄🍴🍽🥣🥡🥢🧂',
+'⚽':'⚽🏀🏈⚾🥎🎾🏐🏉🥏🎱🪀🏓🏸🏒🏑🥍🏏🪃🥅⛳🪁🏹🎣🤿🥊🥋🎽🛹🛼🛷⛸🥌🎿⛷🏂🪂🏆🥇🥈🥉🏅🎖🏵🎗🎫🎟🎪🤹🎭🩰🎨🎬🎤🎧🎼🎹🥁🪘🎷🎺🪗🎸🪕🎻🎲♟🎯🎳🎮🎰🧩',
+'🚗':'🚗🚕🚙🚌🚎🏎🚓🚑🚒🚐🛻🚚🚛🚜🦯🦽🦼🛴🚲🛵🏍🛺🚨🚔🚍🚘🚖🚡🚠🚟🚃🚋🚞🚝🚄🚅🚈🚂🚆🚇🚊🚉✈️🛫🛬🛩💺🛰🚀🛸🚁🛶⛵🚤🛥🛳⛴🚢⚓🪝⛽🚧🚦🚥🚏🗺🗿🗽🗼🏰🏯🏟🎡🎢🎠⛲⛱🏖🏝🏜🌋⛰🏔🗻🏕⛺🛖🏠🏡🏘🏚🏗🏭🏢🏬🏣🏤🏥🏦🏨🏪🏫🏩💒🏛⛪🕌🕍🛕🕋⛩🛤🛣🗾🎑🏞🌅🌄🌠🎇🎆🌇🌆🏙🌃🌌🌉🌁',
+'💡':'⌚📱📲💻⌨️🖥🖨🖱🖲🕹🗜💽💾💿📀📼📷📸📹🎥📽🎞📞☎️📟📠📺📻🎙🎚🎛🧭⏱⏲⏰🕰⌛⏳📡🔋🪫🔌💡🔦🕯🪔🧯🛢💸💵💴💶💷🪙💰💳💎⚖️🪜🧰🪛🔧🔨⚒🛠⛏🪚🔩⚙️🪤🧱⛓🧲🔫💣🧨🪓🔪🗡⚔️🛡🚬⚰️🪦⚱️🏺🔮📿🧿🪬💈⚗️🔭🔬🕳🩹🩺💊💉🩸🧬🦠🧫🧪🌡🧹🪠🧺🧻🚽🚰🚿🛁🛀🧼🪥🪒🧽🪣🧴🛎🔑🗝🚪🪑🛋🛏🛌🧸🪆🖼🪞🪟🛍🛒🎁🎈🎏🎀🪄🪅🎊🎉🎎🏮🎐🧧✉️📩📨📧💌📥📤📦🏷🪧📪📫📬📭📮📯📜📃📄📑🧾📊📈📉🗒🗓📆📅🗑📇🗃🗳🗄📋📁📂🗂🗞📰📓📔📒📕📗📘📙📚📖🔖🧷🔗📎🖇📐📏🧮📌📍✂️🖊🖋✒️🖌🖍📝✏️🔍🔎🔏🔐🔒🔓',
+'🇮🇳':'🇮🇳🏳️🏴🏁🚩🏳️‍🌈🇺🇸🇬🇧🇨🇦🇦🇺🇳🇿🇦🇪🇸🇦🇶🇦🇰🇼🇴🇲🇧🇭🇸🇬🇲🇾🇮🇩🇹🇭🇻🇳🇵🇭🇯🇵🇰🇷🇨🇳🇳🇵🇧🇩🇱🇰🇧🇹🇲🇻🇵🇰🇦🇫🇮🇷🇹🇷🇷🇺🇺🇦🇩🇪🇫🇷🇮🇹🇪🇸🇵🇹🇳🇱🇧🇪🇨🇭🇦🇹🇸🇪🇳🇴🇩🇰🇫🇮🇮🇪🇵🇱🇬🇷🇪🇬🇿🇦🇳🇬🇰🇪🇧🇷🇦🇷🇲🇽🇨🇴🇨🇱🇵🇪'};
+const splitE=s=>[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(s)].map(x=>x.segment).filter(x=>x.trim());
+const isBigEmoji=t=>{if(!t||t.length>24)return false;const g=splitE(t);return g.length>0&&g.length<=3&&g.every(x=>/\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(x))};
+const STICKERS=[['e','🔥',''],['e','😂','spin'],['e','❤️','beat'],['e','🥳','spin'],['e','👍',''],['e','😍','beat'],['e','😭',''],['e','🙏','beat'],['e','☕','spin'],
+ ['t','Kya baat hai! 🔥',0],['t','Chai pe chalein? ☕',1],['t','Shabash! 👏',2],['t','Arre yaar 😩',3],['t','Bas kar pagle 😂',4],['t','Good morning ☀️',5],['t','Miss you 🥺',0],['t','Party tonight! 🎉',1],['t','Done ✅',3],['t','On my way 🛵',2],['t','Hahaha 🤣',5],['t','Love you ❤️',0],['t','Thank you 🙏',4],['t','Kal milte hain 👋',2],['t','Sab badhiya? 😎',1]];
+const SGRAD=['linear-gradient(135deg,#ff3ea5,#8b3dff)','linear-gradient(135deg,#ff7a45,#f43f5e)','linear-gradient(135deg,#22b8e6,#20c997)','linear-gradient(135deg,#8b3dff,#22e1ff)','linear-gradient(135deg,#f59e0b,#ef4444)','linear-gradient(135deg,#6366f1,#ec4899)'];
+function stickerHTML(k){const st=STICKERS[+k];if(!st)return'🎨';return st[0]==='e'?`<span class="stkE ${st[2]}">${st[1]}</span>`:`<span class="stkT" style="background:${SGRAD[st[2]]}">${esc(st[1])}</span>`}
+let pTab='emoji',eCat='😀';
+function openPanel(){const p=$('#panel');if(!p.classList.contains('hidden')){p.classList.add('hidden');return}p.classList.remove('hidden');renderPanel()}
+function closePanel(){$('#panel').classList.add('hidden')}
+function renderPanel(){const p=$('#panel');const rec=(S.recentE||[]).join('');
+  let body='';
+  if(pTab==='emoji'){const set=eCat==='🕘'?rec:EMO[eCat];
+    body=`<div class="ecat">${Object.keys(EMO).map(k=>`<button class="${k===eCat?'on':''}" onclick="eCat='${k}';renderPanel()">${k}</button>`).join('')}</div><div class="egrid">${splitE(set||'').map(e=>`<button onclick="addEmo('${e}')">${e}</button>`).join('')||'<p class="sub" style="grid-column:1/-1">No recent emojis yet</p>'}</div>`}
+  else if(pTab==='stickers')body=`<div class="sgrid">${STICKERS.map((st,k)=>`<button onclick="sendSticker(${k})">${stickerHTML(k)}</button>`).join('')}</div>`;
+  else{const g=S.gifs||[];body=`<button class="btn" style="margin-top:0" onclick="$('#gifIn').click()">🎞 Send a GIF from gallery</button><div class="lbl">RECENT GIFS</div><div class="ggrid">${g.map((d,k)=>`<img src="${d}" onclick="resendGif(${k})">`).join('')||'<p class="sub" style="grid-column:1/-1">GIFs you send or receive show up here for one-tap reuse</p>'}</div>`}
+  p.innerHTML=`<div class="ptabs">${[['emoji','😊 Emoji'],['stickers','🎨 Stickers'],['gif','🎞 GIFs']].map(([k,n])=>`<button class="${pTab===k?'on':''}" onclick="pTab='${k}';renderPanel()">${n}</button>`).join('')}<span style="flex:1"></span><button class="ib" onclick="closePanel()">✕</button></div><div class="pbody">${body}</div>`}
+function addEmo(e){$('#msgIn').value+=e;updSend();S.recentE=[e,...(S.recentE||[]).filter(x=>x!==e)].slice(0,32);save()}
+function sendSticker(k){pushMsg('sticker',String(k));closePanel()}
+function rememberGif(d){S.gifs=[d,...(S.gifs||[]).filter(x=>x!==d)].slice(0,12)}
+function sendGif(inp){const f=inp.files[0];inp.value='';if(!f)return;if(f.size>4e6)return toast('GIF too big (max 4 MB)');const fr=new FileReader();fr.onload=()=>{rememberGif(fr.result);pushMsg('gif',fr.result);closePanel()};fr.readAsDataURL(f)}
+function resendGif(k){pushMsg('gif',S.gifs[k]);closePanel()}
+
+/* ---------- Attach menu: photo, GIF, poll, schedule, buzz ---------- */
+function attachMenu(){const ch=S.chats[curChat];sheet(`<h3>Share</h3><div class="sgrid" style="grid-template-columns:repeat(3,1fr)">
+  ${[['🖼','Photo',"closeSheet();$('#fileIn').click()"],['📸','Snap',"closeSheet();openCam()"],['🎞','GIF',"closeSheet();$('#gifIn').click()"],['📊','Poll','pollSheet()'],['⏰','Schedule','scheduleSheet()'],...(ch&&!ch.group&&ch.id!==S.me.id?[['📳','Buzz!','sendBuzz()']]:[])].map(([i,n,f])=>`<button onclick="${f}" style="display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:13px"><span style="width:60px;height:60px;border-radius:20px;background:var(--grad);display:grid;place-items:center;font-size:26px;box-shadow:var(--glow)">${i}</span>${n}</button>`).join('')}</div>`)}
+/* Buzz */
+let lastBuzz=0;
+function sendBuzz(){if(Date.now()-lastBuzz<15000)return toast('Wait a few seconds before buzzing again');lastBuzz=Date.now();pushMsg('buzz','📳');closeSheet()}
+function doBuzz(name){document.body.classList.remove('shake');void document.body.offsetWidth;document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),1300);
+  try{Android.buzz()}catch(e){try{navigator.vibrate([200,100,200,100,400])}catch(_){}}toast(`📳 ${name} buzzed you!`)}
+/* Polls */
+function pollSheet(){sheet(`<h3>📊 New poll</h3><input id="pq" placeholder="Ask a question…" maxlength="120"><div id="popts">${[1,2].map(n=>`<input class="po" placeholder="Option ${n}" maxlength="60" style="margin-top:8px">`).join('')}</div>
+  <button class="chip" style="margin-top:10px" onclick="const i=document.createElement('input');i.className='po';i.placeholder='Option';i.maxLength=60;i.style.marginTop='8px';$('#popts').appendChild(i)">＋ Add option</button><button class="btn" onclick="createPoll()">Send poll</button>`)}
+function createPoll(){const q=$('#pq').value.trim(),opts=[...document.querySelectorAll('.po')].map(x=>x.value.trim()).filter(Boolean);if(!q||opts.length<2)return toast('Add a question and 2+ options');
+  pushMsg('poll',q,{poll:{q,opts:opts.slice(0,8),votes:{}}});closeSheet()}
+function pollHTML(m){const v=m.poll.votes||{},tot=Object.keys(v).length,mine=v[S.me.id];
+  return`<div class="poll"><b>📊 ${esc(m.poll.q)}</b>${m.poll.opts.map((o,k)=>{const n=Object.values(v).filter(x=>x===k).length,pc=tot?Math.round(n*100/tot):0;
+  return`<button class="popt ${mine===k?'mine':''}" onclick="event.stopPropagation();vote('${m.id}',${k})"><i style="width:${mine!==undefined?pc:0}%"></i><span><span>${esc(o)}</span>${mine!==undefined?`<span>${pc}%</span>`:''}</span></button>`}).join('')}<div style="font-size:12px;opacity:.8">${tot} vote${tot===1?'':'s'}</div></div>`}
+function vote(id,k){const ch=S.chats[curChat],m=ch.msgs.find(x=>x.id===id);m.poll.votes[S.me.id]=k;members(ch).forEach(p=>sendTo(p,{t:'vote',id,idx:k}));save();renderChat()}
+/* Scheduled messages */
+function scheduleSheet(){sheet(`<h3>⏰ Schedule a message</h3><p class="sub">Baatein sends it at the time you pick (keep the app open).</p><textarea id="schTxt" rows="3" placeholder="Message">${esc($('#msgIn').value)}</textarea>
+  <input id="schAt" type="datetime-local" style="margin-top:8px"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${[[5,'5 min'],[30,'30 min'],[60,'1 hour'],[180,'3 hours']].map(([m,n])=>`<button class="chip" onclick="setSch(${m})">${n}</button>`).join('')}</div><button class="btn" onclick="addSched()">Schedule</button>
+  ${(S.sched||[]).filter(x=>x.chat===curChat).map(x=>`<div class="row"><div class="grow"><div class="t1">${esc(x.body.slice(0,40))}</div><div class="t2">⏰ ${new Date(x.at).toLocaleString()}</div></div><button class="ib" onclick="S.sched=S.sched.filter(y=>y.id!=='${x.id}');save();scheduleSheet()">✕</button></div>`).join('')}`)}
+function setSch(min){const d=new Date(Date.now()+min*60000);d.setSeconds(0);$('#schAt').value=new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,16)}
+function addSched(){const b=$('#schTxt').value.trim(),at=new Date($('#schAt').value).getTime();if(!b||!at||at<Date.now())return toast('Write a message and pick a future time');
+  (S.sched=S.sched||[]).push({id:uid(),chat:curChat,body:b,at});save();$('#msgIn').value='';updSend();closeSheet();toast('Scheduled ⏰')}
+function sendToChat(chatId,kind,body,extra){const sv=[curChat,onceMode,ttl,replyTo];curChat=chatId;onceMode=false;ttl=S.chats[chatId]?.ttl||0;replyTo=null;pushMsg(kind,body,extra);[curChat,onceMode,ttl,replyTo]=sv;if(curChat)renderChat()}
+setInterval(()=>{if(!S.sched||!S.sched.length)return;const due=S.sched.filter(x=>x.at<=Date.now());if(!due.length)return;S.sched=S.sched.filter(x=>x.at>Date.now());due.forEach(x=>{if(S.chats[x.chat])sendToChat(x.chat,'text',x.body)});save()},5000);
+/* Voice effects */
+const FX={normal:{n:'🎙 Normal',r:1},chip:{n:'🐿 Chipmunk',r:1.6},deep:{n:'🐻 Deep voice',r:.72},fast:{n:'⚡ Fast',r:1.3}};
+let voiceFx='normal';function cycleFx(){const k=Object.keys(FX);voiceFx=k[(k.indexOf(voiceFx)+1)%k.length];$('#fxChip').textContent=FX[voiceFx].n;$('#fxChip').classList.toggle('on',voiceFx!=='normal')}
+function fxPlay(a){const r=+a.dataset.rate||1;a.preservesPitch=false;a.mozPreservesPitch=false;a.webkitPreservesPitch=false;a.playbackRate=r}
+/* Per-chat colour */
+function chatThemeSheet(){const ch=S.chats[curChat];sheet(`<h3>Chat colour</h3><p class="sub">Only for this chat</p><div class="colors">${CHAT_THEMES.map((g,k)=>`<span class="${(ch.theme||0)===k?'sel':''}" style="background:${g};width:56px;height:56px;border-radius:18px" onclick="S.chats[curChat].theme=${k};save();renderChat();chatThemeSheet()"></span>`).join('')}</div>`)}
+/* App lock */
+let pinBuf='',pinCb=null,pinMode='unlock',pinFirst='';
+async function hashPin(p){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('baatein:'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function showLock(cb,mode){pinCb=cb;pinMode=mode||'unlock';pinBuf='';$('#lock').classList.remove('hidden');drawLock()}
+function drawLock(msg){$('#lock').innerHTML=`<img src="logo.png"><b style="font-size:18px">${msg||({unlock:'Enter your PIN',set:'Choose a 4-digit PIN',confirm:'Confirm your PIN'}[pinMode])}</b><div class="pdots">${[0,1,2,3].map(i=>`<i class="${i<pinBuf.length?'f':''}"></i>`).join('')}</div>
+  <div class="keys">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button onclick="pinKey('${k}')">${k}</button>`).join('')}</div>${pinMode!=='unlock'?`<button class="chip" onclick="$('#lock').classList.add('hidden');privacySheet()">Cancel</button>`:''}`}
+async function pinKey(k){if(k==='⌫'){pinBuf=pinBuf.slice(0,-1);return drawLock()}if(pinBuf.length>=4)return;pinBuf+=k;drawLock();if(pinBuf.length<4)return;
+  await new Promise(r=>setTimeout(r,150));
+  if(pinMode==='unlock'){if(await hashPin(pinBuf)===S.settings.pin){$('#lock').classList.add('hidden');const c=pinCb;pinCb=null;c&&c()}else{pinBuf='';drawLock('Wrong PIN, try again');try{navigator.vibrate(200)}catch(e){}}}
+  else if(pinMode==='set'){pinFirst=pinBuf;pinBuf='';pinMode='confirm';drawLock()}
+  else{if(pinBuf===pinFirst){S.settings.pin=await hashPin(pinBuf);save();$('#lock').classList.add('hidden');toast('App lock on 🔒')}else{pinBuf='';pinMode='set';drawLock("PINs didn't match, choose again")}}}
+function setPinFlow(){closeSheet();showLock(null,'set')}
+let hiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(S.settings.pin&&S.me&&hiddenAt&&Date.now()-hiddenAt>60000&&!call)showLock(null)});
+
 /* ---------- Boot ---------- */
 function finishOnb(){const n=$('#onbName').value.trim();if(!n)return toast('Enter your name');
-  S.me={id:'bc-'+Math.random().toString(36).slice(2,8),name:n,about:'Hey there! I am on Baatein.'};save();start()}
+  const d=normPhone($('#onbCc').value,$('#onbPhone').value);if(!d)return toast('Enter a valid mobile number');
+  const id=idOfPhone(d);
+  if(S.me){try{peer&&peer.destroy()}catch(e){}S.me.id=id;S.me.phone='+'+d;S.me.name=n}
+  else S.me={id,phone:'+'+d,name:n,about:'Hey there! I am on Baatein ✨'};save();start()}
 function start(){$('#onb').classList.add('hidden');$('#home').classList.remove('hidden');applyTheme();renderHome();
   if(typeof Peer==='undefined'){setNet('no internet');toast('Connect to the internet to chat');setTimeout(()=>location.reload(),8000);return}
   initPeer()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&curChat)openChat(curChat)});
 (async()=>{await IDB.open();const st=await IDB.get('state');if(st)S=Object.assign(S,st);
   for(const c of Object.values(S.chats))for(const m of c.msgs)delete m._readSent;
-  if(S.me)start();else $('#onb').classList.remove('hidden');
+  if(S.me&&S.me.phone){if(S.settings.pin)showLock(start);else start()}else{$('#onb').classList.remove('hidden');if(S.me){$('#onbName').value=S.me.name;toast('Add your mobile number to continue')}}
   setTimeout(()=>{$('#splash').classList.add('out');setTimeout(()=>$('#splash').remove(),600)},1100)})();
 </script>
 </body>

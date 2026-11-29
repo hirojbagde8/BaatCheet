@@ -12,6 +12,9 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.media.AudioManager;
 import android.net.Uri;
+import android.database.Cursor;
+import android.provider.ContactsContract;
+import org.json.JSONObject;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.VibrationEffect;
@@ -110,6 +113,19 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onActivityResult(int req, int res, Intent data) {
+        if (req == 43) {
+            if (res == RESULT_OK && data != null && data.getData() != null) {
+                try (Cursor c = getContentResolver().query(data.getData(), new String[]{
+                        ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME,
+                        ContactsContract.CommonDataKinds.Phone.NUMBER}, null, null, null)) {
+                    if (c != null && c.moveToFirst()) {
+                        String js = "onContactPicked(" + JSONObject.quote(c.getString(0)) + "," + JSONObject.quote(c.getString(1)) + ")";
+                        web.evaluateJavascript(js, null);
+                    }
+                } catch (Exception ignored) {}
+            }
+            return;
+        }
         if (req == 42 && fileCb != null) {
             fileCb.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res, data));
             fileCb = null;
@@ -167,6 +183,18 @@ public class MainActivity extends Activity {
             handler.postDelayed(autoStop, 45000);
         }
         @JavascriptInterface public void stopRing() { stopRingNow(); }
+        @JavascriptInterface public void pickContact() {
+            runOnUiThread(() -> {
+                try {
+                    startActivityForResult(new Intent(Intent.ACTION_PICK, ContactsContract.CommonDataKinds.Phone.CONTENT_URI), 43);
+                } catch (Exception ignored) {}
+            });
+        }
+        @JavascriptInterface public void buzz() {
+            Vibrator v = (Vibrator) getSystemService(VIBRATOR_SERVICE);
+            if (v != null && Build.VERSION.SDK_INT >= 26)
+                v.vibrate(VibrationEffect.createWaveform(new long[]{0, 200, 100, 200, 100, 450}, -1));
+        }
         @JavascriptInterface public void speaker(boolean on) {
             AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
             am.setMode(AudioManager.MODE_IN_COMMUNICATION);
