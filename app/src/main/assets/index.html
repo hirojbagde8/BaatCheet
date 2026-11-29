@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b1446">
+<title>Baatchit</title>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+:root{--bg:#0f0c24;--panel:#1b1446;--card:#241c5a;--line:#2f2670;--text:#f1eefe;--muted:#a59fd0;--accent:#ff7a45;--accent2:#22d3a6;--me:#3a2d96;--them:#241c5a;--read:#4fc3ff}
+body.light{--bg:#f6f4ff;--panel:#ffffff;--card:#ffffff;--line:#e4e0f7;--text:#1d1840;--muted:#6f6996;--me:#ffe2d4;--them:#ffffff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;outline:none;width:100%}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg)}
+.hidden{display:none!important}
+header{background:var(--panel);padding:14px 16px calc(10px);display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);min-height:60px}
+header h1{margin:0;font-size:22px;letter-spacing:.5px;flex:1}
+header h1 span{color:var(--accent)}
+.ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px}
+.ib:active{background:var(--line)}
+.tabs{display:flex;background:var(--panel);border-bottom:1px solid var(--line)}
+.tabs button{flex:1;padding:12px 0;color:var(--muted);font-weight:600;border-bottom:3px solid transparent}
+.tabs button.on{color:var(--accent);border-color:var(--accent)}
+.list{flex:1;overflow-y:auto}
+.row{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.row:active{background:var(--card)}
+.av{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:19px;color:#fff;position:relative}
+.av .dot{position:absolute;right:1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:var(--accent2);border:2px solid var(--bg)}
+.grow{flex:1;min-width:0}
+.t1{font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.t1 small{color:var(--muted);font-weight:400;font-size:12px}
+.t2{color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;justify-content:space-between;gap:8px}
+.badge{background:var(--accent);color:#fff;border-radius:12px;font-size:12px;padding:1px 8px;font-weight:700}
+.fab{position:absolute;right:18px;bottom:22px;width:58px;height:58px;border-radius:18px;background:var(--accent);color:#fff;font-size:26px;box-shadow:0 6px 20px #0006;display:grid;place-items:center}
+.empty{color:var(--muted);text-align:center;padding:50px 30px;line-height:1.6}
+/* chat */
+#msgs{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:4px;background:var(--wall,var(--bg))}
+.m{max-width:80%;padding:8px 10px 6px;border-radius:16px;position:relative;word-wrap:break-word;line-height:1.35;font-size:15px}
+.m.me{align-self:flex-end;background:var(--me);border-bottom-right-radius:4px}
+.m.them{align-self:flex-start;background:var(--them);border-bottom-left-radius:4px;border:1px solid var(--line)}
+.m .meta{font-size:11px;color:var(--muted);text-align:right;margin-top:3px;display:flex;gap:4px;justify-content:flex-end;align-items:center}
+.m .who{font-size:12px;font-weight:700;color:var(--accent);margin-bottom:2px}
+.m img{max-width:240px;width:100%;border-radius:10px;display:block}
+.m audio{width:220px;height:40px}
+.m.del{font-style:italic;color:var(--muted)}
+.tick.r{color:var(--read)}
+.once{display:flex;gap:8px;align-items:center;padding:6px 4px;font-weight:600;color:var(--accent)}
+.reply{border-left:3px solid var(--accent);padding:4px 8px;margin-bottom:4px;font-size:13px;color:var(--muted);background:#0002;border-radius:6px}
+.day{align-self:center;background:var(--card);color:var(--muted);font-size:12px;padding:4px 12px;border-radius:10px;margin:8px 0}
+.composer{display:flex;gap:6px;padding:8px;background:var(--panel);align-items:flex-end;border-top:1px solid var(--line);padding-bottom:max(8px,env(safe-area-inset-bottom))}
+.composer textarea{resize:none;max-height:120px;border-radius:22px;padding:10px 14px}
+.send{width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;font-size:20px;flex:none;display:grid;place-items:center}
+.opts{display:flex;gap:6px;padding:6px 10px;background:var(--panel);font-size:13px;color:var(--muted);align-items:center;flex-wrap:wrap}
+.chip{border:1px solid var(--line);padding:4px 10px;border-radius:14px}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+#replyBar{padding:6px 12px;background:var(--panel);border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.sub{font-size:12px;color:var(--muted);font-weight:400}
+/* sheet */
+.sheet{position:absolute;inset:0;background:#0009;display:flex;align-items:flex-end;z-index:50}
+.sheet .box{background:var(--panel);width:100%;border-radius:22px 22px 0 0;padding:20px;max-height:85%;overflow-y:auto}
+.sheet h3{margin:0 0 14px}
+.btn{background:var(--accent);color:#fff;border-radius:14px;padding:13px;width:100%;font-weight:700;margin-top:10px}
+.btn.alt{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.menu button{display:block;width:100%;text-align:left;padding:14px 6px;border-bottom:1px solid var(--line)}
+/* stories */
+.ring{padding:3px;border-radius:50%;background:conic-gradient(var(--accent),var(--accent2),var(--accent))}
+.ring.seen{background:var(--line)}
+.ring .av{border:3px solid var(--bg);width:52px;height:52px}
+#storyView{position:absolute;inset:0;background:#000;z-index:60;display:flex;flex-direction:column}
+#storyView .bar{height:3px;background:#fff4;margin:10px 10px 0;border-radius:2px;overflow:hidden}
+#storyView .bar i{display:block;height:100%;background:#fff;width:0}
+#storyBody{flex:1;display:grid;place-items:center;color:#fff;font-size:28px;font-weight:700;text-align:center;padding:30px}
+#storyBody img{max-width:100%;max-height:80vh}
+/* call */
+#callView{position:absolute;inset:0;z-index:70;background:radial-gradient(circle at 50% 30%,#3a2d96,#0f0c24);color:#fff;display:flex;flex-direction:column;align-items:center}
+#remoteV{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+#localV{position:absolute;right:14px;top:14px;width:110px;height:160px;object-fit:cover;border-radius:14px;border:2px solid #fff4;background:#222;z-index:2}
+.callInfo{z-index:2;margin-top:18vh;text-align:center}
+.callInfo .av{width:110px;height:110px;font-size:44px;margin:0 auto 16px}
+.callInfo h2{margin:0}
+.callBtns{z-index:2;position:absolute;bottom:50px;display:flex;gap:20px}
+.cb{width:62px;height:62px;border-radius:50%;background:#fff3;font-size:24px;display:grid;place-items:center;color:#fff}
+.cb.red{background:#e5484d}.cb.green{background:#22c55e}.cb.off{background:#fff;color:#000}
+/* onboarding */
+#onb{justify-content:center;padding:30px;gap:14px;text-align:center}
+#onb .logo{font-size:64px}
+#onb h1{margin:0;font-size:40px}
+#onb h1 span{color:var(--accent)}
+#toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:20px;font-size:14px;z-index:99;opacity:0;transition:.3s;pointer-events:none;max-width:90%;text-align:center}
+#toast.show{opacity:1}
+.settings .row{cursor:pointer}
+.swatch{width:34px;height:34px;border-radius:50%;display:inline-block;margin:4px;border:2px solid var(--line)}
+.rec{color:#e5484d;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.check{width:22px;height:22px;accent-color:var(--accent)}
+</style>
+</head>
+<body>
+
+<!-- Onboarding -->
+<div id="onb" class="screen hidden">
+  <div class="logo">💬</div>
+  <h1>Baat<span>chit</span></h1>
+  <p class="sub" style="font-size:15px">Chat, voice and video calls, stories and snaps, all private and peer-to-peer.</p>
+  <input id="onbName" placeholder="Your name" maxlength="30">
+  <button class="btn" onclick="finishOnb()">Get started</button>
+</div>
+
+<!-- Home -->
+<div id="home" class="screen hidden">
+  <header>
+    <h1>Baat<span>chit</span></h1>
+    <span id="net" class="sub">connecting…</span>
+    <button class="ib" onclick="openSearch()">🔍</button>
+    <button class="ib" onclick="homeMenu()">⋮</button>
+  </header>
+  <div id="searchBar" class="hidden" style="padding:8px;background:var(--panel)"><input id="searchIn" placeholder="Search chats & messages" oninput="renderHome()"></div>
+  <div class="tabs">
+    <button data-t="chats" class="on" onclick="tab('chats')">Chats</button>
+    <button data-t="stories" onclick="tab('stories')">Stories</button>
+    <button data-t="calls" onclick="tab('calls')">Calls</button>
+  </div>
+  <div id="homeList" class="list"></div>
+  <button class="fab" id="fab" onclick="fabClick()">✚</button>
+</div>
+
+<!-- Chat -->
+<div id="chat" class="screen hidden">
+  <header>
+    <button class="ib" onclick="closeChat()">←</button>
+    <div id="chatAv"></div>
+    <div class="grow" onclick="chatInfo()"><div id="chatName" style="font-weight:700"></div><div id="chatStatus" class="sub"></div></div>
+    <button class="ib" id="vcBtn" onclick="startCall(true)">📹</button>
+    <button class="ib" id="acBtn" onclick="startCall(false)">📞</button>
+    <button class="ib" onclick="chatMenu()">⋮</button>
+  </header>
+  <div id="msgs"></div>
+  <div id="replyBar" class="hidden"><div class="grow" id="replyTxt"></div><button onclick="setReply(null)">✕</button></div>
+  <div class="opts">
+    <button class="chip" id="onceChip" onclick="toggleOnce()">👁 View once</button>
+    <button class="chip" id="ttlChip" onclick="cycleTtl()">⏱ Off</button>
+    <span id="recInfo"></span>
+  </div>
+  <div class="composer">
+    <button class="ib" onclick="pickEmoji()">😊</button>
+    <textarea id="msgIn" rows="1" placeholder="Message" oninput="onType()"></textarea>
+    <button class="ib" onclick="$('#fileIn').click()">📎</button>
+    <button class="ib" onclick="$('#camIn').click()">📷</button>
+    <button class="send" id="sendBtn" onclick="sendOrRecord()">🎤</button>
+  </div>
+  <input type="file" id="fileIn" accept="image/*" class="hidden" onchange="sendImage(this)">
+  <input type="file" id="camIn" accept="image/*" capture="environment" class="hidden" onchange="sendImage(this)">
+</div>
+
+<!-- Call -->
+<div id="callView" class="hidden">
+  <video id="remoteV" autoplay playsinline class="hidden"></video>
+  <video id="localV" autoplay playsinline muted class="hidden"></video>
+  <audio id="remoteA" autoplay></audio>
+  <div class="callInfo" id="callInfo"><div id="callAv"></div><h2 id="callName"></h2><p id="callState" class="sub" style="color:#ddd"></p></div>
+  <div class="callBtns" id="callBtns"></div>
+</div>
+
+<!-- Story viewer -->
+<div id="storyView" class="hidden" onclick="nextStory()">
+  <div class="bar"><i id="storyProg"></i></div>
+  <div style="display:flex;align-items:center;gap:10px;padding:10px;color:#fff"><div id="storyAv"></div><div><b id="storyName"></b><div id="storyTime" style="font-size:12px;opacity:.7"></div></div></div>
+  <div id="storyBody"></div>
+</div>
+
+<div id="sheet" class="sheet hidden" onclick="if(event.target===this)closeSheet()"><div class="box" id="sheetBox"></div></div>
+<div id="toast"></div>
+<input type="file" id="storyIn" accept="image/*" class="hidden" onchange="postPhotoStory(this)">
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const COLORS=['#ff7a45','#22d3a6','#8b5cf6','#f43f5e','#0ea5e9','#eab308','#10b981','#ec4899'];
+const colorOf=id=>COLORS[[...String(id)].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
+const avatar=(name,id,online,size)=>`<div class="av" style="background:${colorOf(id)};${size?`width:${size}px;height:${size}px`:''}">${esc((name||'?').trim()[0]||'?').toUpperCase()}${online?'<span class="dot"></span>':''}</div>`;
+const fmtT=ts=>new Date(ts).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+const fmtD=ts=>{const d=new Date(ts),n=new Date();if(d.toDateString()===n.toDateString())return fmtT(ts);const y=new Date(n-864e5);if(d.toDateString()===y.toDateString())return'Yesterday';return d.toLocaleDateString()};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)}
+
+/* ---------- Storage (IndexedDB) ---------- */
+let S={me:null,contacts:{},chats:{},stories:[],calls:[],settings:{theme:'dark',wall:''}};
+const IDB={db:null,open(){return new Promise((r,j)=>{const q=indexedDB.open('baatchit',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>{this.db=q.result;r()};q.onerror=j})},
+ get(k){return new Promise(r=>{const q=this.db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result)})},
+ set(k,v){return new Promise(r=>{const t=this.db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=r})}};
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>IDB.set('state',S),300)}
+
+/* ---------- Peer networking ---------- */
+let peer=null,conns={},online={},curChat=null,replyTo=null,onceMode=false,ttl=0;
+const TTLS=[0,10,60,3600,86400];const TTLN={0:'Off',10:'10s',60:'1m',3600:'1h',86400:'24h'};
+
+function initPeer(){
+  peer=new Peer(S.me.id,{debug:0});
+  peer.on('open',()=>{$('#net').textContent='online';connectAll()});
+  peer.on('connection',c=>setupConn(c));
+  peer.on('call',onIncomingCall);
+  peer.on('disconnected',()=>{$('#net').textContent='reconnecting…';setTimeout(()=>{try{peer.reconnect()}catch(e){}},2000)});
+  peer.on('error',e=>{
+    if(e.type==='peer-unavailable'){return}
+    if(e.type==='unavailable-id'){toast('This ID is in use on another device');}
+    $('#net').textContent='offline';
+  });
+}
+function connectAll(){Object.keys(S.contacts).forEach(id=>{if(!conns[id]||!conns[id].open)connectTo(id)})}
+setInterval(()=>{if(peer&&peer.open)connectAll()},15000);
+function connectTo(id){if(!peer||!peer.open||id===S.me.id)return;try{const c=peer.connect(id,{reliable:true});setupConn(c)}catch(e){}}
+function setupConn(c){
+  c.on('open',()=>{
+    conns[c.peer]=c;online[c.peer]=true;
+    c.send({t:'hello',name:S.me.name,about:S.me.about});
+    flushQueue(c.peer);shareStories(c.peer);refresh();
+  });
+  c.on('data',d=>onData(c.peer,d));
+  c.on('close',()=>{if(conns[c.peer]===c){delete conns[c.peer];online[c.peer]=false;refresh()}});
+  c.on('error',()=>{});
+}
+function sendTo(id,data){const c=conns[id];if(c&&c.open){try{c.send(data);return true}catch(e){}}return false}
+
+function ensureChat(id,name,group){
+  if(!S.chats[id])S.chats[id]={id,name:name||id,msgs:[],unread:0,group:group||null,pinned:false,muted:false};
+  return S.chats[id];
+}
+function onData(from,d){
+  if(!d||!d.t)return;
+  if(d.t==='hello'){
+    const c=S.contacts[from]||(S.contacts[from]={id:from});c.name=d.name;c.about=d.about;
+    const ch=ensureChat(from,d.name);if(!ch.group)ch.name=c.nick||d.name;save();refresh();return;
+  }
+  if(!S.contacts[from]){S.contacts[from]={id:from,name:from};}
+  if(d.t==='msg'){
+    const m=d.m;let ch;
+    if(m.group){ch=ensureChat(m.group.id,m.group.name,m.group);ch.group=m.group;ch.name=m.group.name}
+    else ch=ensureChat(from,S.contacts[from].nick||S.contacts[from].name);
+    if(ch.msgs.find(x=>x.id===m.id))return;
+    m.mine=false;m.from=from;m.recvAt=Date.now();ch.msgs.push(m);
+    const open=curChat===ch.id&&!document.hidden;
+    sendTo(from,{t:'ack',id:m.id,s:open?'r':'d'});
+    if(!open){ch.unread=(ch.unread||0)+1;notify(ch,m)}
+    save();refresh();return;
+  }
+  if(d.t==='ack'){
+    for(const ch of Object.values(S.chats)){const m=ch.msgs.find(x=>x.id===d.id&&x.mine);if(m){const rank={p:0,s:1,d:2,r:3};if(rank[d.s]>rank[m.st||'p'])m.st=d.s;save();refresh();break}}
+    return;
+  }
+  if(d.t==='typing'){const ch=S.chats[d.chat===S.me.id?from:d.chat];if(ch){ch._typing=Date.now();ch._typer=S.contacts[from]?.name;refresh();setTimeout(refresh,3100)}return}
+  if(d.t==='del'||d.t==='edit'||d.t==='opened'||d.t==='react'){
+    for(const ch of Object.values(S.chats)){const m=ch.msgs.find(x=>x.id===d.id);if(m){
+      if(d.t==='del'){m.deleted=true;m.body='';m.kind='text'}
+      if(d.t==='edit'){m.body=d.body;m.edited=true}
+      if(d.t==='opened'){m.openedByThem=true}
+      if(d.t==='react'){m.reacts=m.reacts||{};m.reacts[from]=d.e}
+      save();refresh();break}}
+    return;
+  }
+  if(d.t==='story'){if(!S.stories.find(s=>s.id===d.s.id)){S.stories.push({...d.s,from,seen:false});save();refresh()}return}
+}
+function notify(ch,m){
+  toast(`${ch.name}: ${m.kind==='text'?m.body.slice(0,40):m.kind==='image'?'📷 Photo':'🎤 Voice'}`);
+  try{if(window.Android&&Android.notify)Android.notify(ch.name,m.kind==='text'?m.body:'New '+m.kind)}catch(e){}
+}
+
+/* ---------- Sending ---------- */
+function members(ch){return ch.group?ch.group.members.filter(x=>x!==S.me.id):[ch.id]}
+function pushMsg(kind,body,extra={}){
+  const ch=S.chats[curChat];if(!ch)return;
+  const m={id:uid(),kind,body,ts:Date.now(),mine:true,st:'p',from:S.me.id,name:S.me.name,...extra};
+  if(onceMode&&kind!=='text')m.once=true;
+  if(ttl)m.ttl=ttl;
+  if(replyTo){m.reply={id:replyTo.id,txt:replyTo.kind==='text'?replyTo.body.slice(0,60):'📎 '+replyTo.kind,name:replyTo.mine?'You':(replyTo.name||'')};setReply(null)}
+  if(ch.group)m.group=ch.group;
+  ch.msgs.push(m);
+  if(ch.id!==S.me.id)deliver(ch,m);else m.st='r';
+  if(onceMode){toggleOnce()}
+  save();renderChat();renderHomeSoon();
+}
+function deliver(ch,m){
+  let any=false;for(const id of members(ch)){if(sendTo(id,{t:'msg',m:strip(m)}))any=true;else connectTo(id)}
+  if(any&&m.st==='p')m.st='s';
+}
+function strip(m){const{mine,st,openedByThem,...r}=m;return r}
+function flushQueue(peerId){
+  for(const ch of Object.values(S.chats)){if(!members(ch).includes(peerId))continue;
+    for(const m of ch.msgs)if(m.mine&&!m.deleted&&(m.st==='p'||m.st==='s'))sendTo(peerId,{t:'msg',m:strip(m)})&&m.st==='p'&&(m.st='s')}
+  save();
+}
+function sendText(){const v=$('#msgIn').value.trim();if(!v)return;$('#msgIn').value='';autoGrow();updSend();
+  if(editing){const ch=S.chats[curChat];const m=ch.msgs.find(x=>x.id===editing);if(m){m.body=v;m.edited=true;members(ch).forEach(id=>sendTo(id,{t:'edit',id:m.id,body:v}))}editing=null;save();renderChat();return}
+  pushMsg('text',v)}
+let editing=null;
+function compress(file,max=1280){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.72))};img.src=fr.result};fr.readAsDataURL(file)})}
+async function sendImage(inp){const f=inp.files[0];inp.value='';if(!f)return;pushMsg('image',await compress(f))}
+
+/* voice notes */
+let rec=null,recChunks=[],recStart=0,recTimer;
+function updSend(){$('#sendBtn').textContent=$('#msgIn').value.trim()?'➤':(rec?'⏹':'🎤')}
+async function sendOrRecord(){
+  if($('#msgIn').value.trim())return sendText();
+  if(rec){rec.stop();return}
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({audio:true});
+    rec=new MediaRecorder(st);recChunks=[];rec.ondataavailable=e=>recChunks.push(e.data);
+    rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());const b=new Blob(recChunks,{type:rec.mimeType});rec=null;clearInterval(recTimer);$('#recInfo').textContent='';updSend();
+      if(Date.now()-recStart<700)return;const fr=new FileReader();fr.onload=()=>pushMsg('audio',fr.result,{dur:Math.round((Date.now()-recStart)/1000)});fr.readAsDataURL(b)};
+    rec.start();recStart=Date.now();updSend();
+    recTimer=setInterval(()=>{$('#recInfo').innerHTML=`<span class="rec">● Recording ${Math.floor((Date.now()-recStart)/1000)}s, tap ⏹ to send</span>`},300);
+  }catch(e){toast('Microphone permission needed')}
+}
+let typT=0;function onType(){autoGrow();updSend();if(Date.now()-typT>2500){typT=Date.now();const ch=S.chats[curChat];if(ch&&ch.id!==S.me.id)members(ch).forEach(id=>sendTo(id,{t:'typing',chat:ch.group?ch.id:S.me.id}))}}
+function autoGrow(){const t=$('#msgIn');t.style.height='auto';t.style.height=Math.min(120,t.scrollHeight)+'px'}
+$('#msgIn')?.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&window.innerWidth>700){e.preventDefault();sendText()}});
+function toggleOnce(){onceMode=!onceMode;$('#onceChip').classList.toggle('on',onceMode);if(onceMode)toast('Next photo or voice note can be viewed only once')}
+function cycleTtl(){ttl=TTLS[(TTLS.indexOf(ttl)+1)%TTLS.length];const ch=S.chats[curChat];if(ch){ch.ttl=ttl;save()}updTtl()}
+function updTtl(){$('#ttlChip').textContent='⏱ '+TTLN[ttl];$('#ttlChip').classList.toggle('on',!!ttl)}
+
+/* disappearing cleanup */
+setInterval(()=>{let ch=false;const now=Date.now();
+  for(const c of Object.values(S.chats)){const before=c.msgs.length;c.msgs=c.msgs.filter(m=>!m.ttl||now-(m.recvAt||m.ts)<m.ttl*1000);if(c.msgs.length!==before)ch=true}
+  const sb=S.stories.length;S.stories=S.stories.filter(s=>now-s.ts<864e5);if(S.stories.length!==sb)ch=true;
+  if(ch){save();refresh()}},3000);
+
+/* ---------- Rendering: home ---------- */
+let curTab='chats';
+function tab(t){curTab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#fab').textContent={chats:'✚',stories:'📸',calls:'📞'}[t];renderHome()}
+let rhT;function renderHomeSoon(){clearTimeout(rhT);rhT=setTimeout(renderHome,50)}
+function refresh(){renderHomeSoon();if(curChat)renderChat()}
+function lastPreview(ch){const m=ch.msgs[ch.msgs.length-1];if(!m)return ch.group?'Group created':'Say hi 👋';
+  if(ch._typing&&Date.now()-ch._typing<3000)return`<i style="color:var(--accent2)">typing…</i>`;
+  const p=m.deleted?'🚫 Message deleted':m.kind==='image'?(m.once?'👁 Photo':'📷 Photo'):m.kind==='audio'?'🎤 Voice message':esc(m.body);
+  return (m.mine?tick(m)+' ':(ch.group&&m.name?esc(m.name)+': ':''))+p}
+function tick(m){if(!m.mine)return'';return{p:'🕓',s:'<span class="tick">✓</span>',d:'<span class="tick">✓✓</span>',r:'<span class="tick r">✓✓</span>'}[m.st||'p']}
+function renderHome(){
+  const L=$('#homeList'),q=($('#searchIn').value||'').toLowerCase();
+  if(curTab==='chats'){
+    ensureChat(S.me.id,'Saved Messages');
+    let chats=Object.values(S.chats).filter(c=>c.msgs.length||c.group||S.contacts[c.id]||c.id===S.me.id);
+    if(q)chats=chats.filter(c=>c.name.toLowerCase().includes(q)||c.msgs.some(m=>m.kind==='text'&&m.body.toLowerCase().includes(q)));
+    chats.sort((a,b)=>(b.pinned-a.pinned)||((b.msgs.at(-1)?.ts||0)-(a.msgs.at(-1)?.ts||0)));
+    L.innerHTML=chats.map(c=>{const self=c.id===S.me.id;const last=c.msgs.at(-1);
+      return`<div class="row" onclick="openChat('${c.id}')">${self?'<div class="av" style="background:var(--accent)">🔖</div>':avatar(c.name,c.id,!c.group&&online[c.id])}
+      <div class="grow"><div class="t1"><span>${c.pinned?'📌 ':''}${esc(c.name)}${c.group?' <span class="sub">👥</span>':''}${c.muted?' 🔕':''}</span><small>${last?fmtD(last.ts):''}</small></div>
+      <div class="t2"><span style="overflow:hidden;text-overflow:ellipsis">${lastPreview(c)}</span>${c.unread?`<span class="badge">${c.unread}</span>`:''}</div></div></div>`}).join('')
+      ||'<div class="empty">No chats yet.<br>Tap ✚ to add a friend by their Baatchit ID.</div>';
+  }else if(curTab==='stories'){
+    const mine=S.stories.filter(s=>s.from===S.me.id);
+    const by={};S.stories.filter(s=>s.from!==S.me.id).forEach(s=>(by[s.from]=by[s.from]||[]).push(s));
+    let h=`<div class="row" onclick="${mine.length?`viewStories('${S.me.id}')`:'newStory()'}"><div class="ring ${mine.length?'':'seen'}">${avatar(S.me.name,S.me.id)}</div><div class="grow"><div class="t1">My story</div><div class="t2">${mine.length?mine.length+' update(s), tap to view':'Tap to add a story, gone after 24 hours'}</div></div><button class="ib" onclick="event.stopPropagation();newStory()">✚</button></div>`;
+    h+=`<div class="sub" style="padding:12px 16px 4px">RECENT UPDATES</div>`;
+    const ids=Object.keys(by);
+    h+=ids.map(id=>{const ss=by[id],seen=ss.every(s=>s.seen),c=S.contacts[id];return`<div class="row" onclick="viewStories('${id}')"><div class="ring ${seen?'seen':''}">${avatar(c?.name,id)}</div><div class="grow"><div class="t1">${esc(c?.nick||c?.name||id)}</div><div class="t2">${fmtD(ss.at(-1).ts)}</div></div></div>`}).join('')||'<div class="empty">No updates from friends yet.</div>';
+    L.innerHTML=h;
+  }else{
+    L.innerHTML=S.calls.slice().reverse().map(c=>{const ct=S.contacts[c.peer];return`<div class="row"><div>${avatar(ct?.name,c.peer)}</div><div class="grow"><div class="t1">${esc(ct?.nick||ct?.name||c.peer)}</div><div class="t2"><span style="color:${c.missed?'#e5484d':'var(--muted)'}">${c.out?'↗':'↙'} ${c.missed?'Missed':c.out?'Outgoing':'Incoming'} ${c.video?'video':'voice'}${c.dur?' · '+fmtDur(c.dur):''} · ${fmtD(c.ts)}</span></div></div><button class="ib" onclick="callPeer('${c.peer}',${c.video})">${c.video?'📹':'📞'}</button></div>`}).join('')||'<div class="empty">No calls yet.</div>';
+  }
+}
+const fmtDur=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function fabClick(){if(curTab==='chats')newChatSheet();else if(curTab==='stories')newStory();else pickForCall()}
+function openSearch(){$('#searchBar').classList.toggle('hidden');$('#searchIn').value='';renderHome();if(!$('#searchBar').classList.contains('hidden'))$('#searchIn').focus()}
+
+/* ---------- Sheets ---------- */
+function sheet(h){$('#sheetBox').innerHTML=h;$('#sheet').classList.remove('hidden')}
+function closeSheet(){$('#sheet').classList.add('hidden')}
+function newChatSheet(){sheet(`<h3>New chat</h3>
+  <p class="sub">Your Baatchit ID: <b style="color:var(--accent)">${S.me.id}</b> <button class="chip" onclick="copyId()">Copy</button> <button class="chip" onclick="shareId()">Share</button></p>
+  <input id="addId" placeholder="Friend's Baatchit ID (e.g. bc-ab12cd)" autocapitalize="off">
+  <input id="addNick" placeholder="Name to save (optional)" style="margin-top:8px">
+  <button class="btn" onclick="addContact()">Add & chat</button>
+  <button class="btn alt" onclick="newGroupSheet()">👥 New group</button>`)}
+function addContact(){let id=$('#addId').value.trim().toLowerCase();if(!id)return;if(!id.startsWith('bc-'))id='bc-'+id;if(id===S.me.id)return toast("That's your own ID");
+  const nick=$('#addNick').value.trim();S.contacts[id]=S.contacts[id]||{id,name:nick||id};if(nick)S.contacts[id].nick=nick;
+  ensureChat(id,nick||S.contacts[id].name);save();closeSheet();connectTo(id);openChat(id)}
+function newGroupSheet(){const cs=Object.values(S.contacts);if(!cs.length)return toast('Add some friends first');
+  sheet(`<h3>New group</h3><input id="gName" placeholder="Group name"><div style="margin-top:10px">${cs.map(c=>`<label class="row" style="padding:10px 4px"><input type="checkbox" class="check" value="${c.id}">${avatar(c.nick||c.name,c.id)}<span class="grow">${esc(c.nick||c.name)}</span></label>`).join('')}</div><button class="btn" onclick="createGroup()">Create group</button>`)}
+function createGroup(){const name=$('#gName').value.trim()||'New group';const mem=[...document.querySelectorAll('#sheetBox .check:checked')].map(x=>x.value);if(!mem.length)return toast('Pick at least one friend');
+  const g={id:'g-'+uid(),name,members:[S.me.id,...mem],admin:S.me.id};ensureChat(g.id,name,g);save();closeSheet();openChat(g.id);
+  pushMsg('text',`${S.me.name} created group "${name}"`,{sys:true})}
+function copyId(){navigator.clipboard?.writeText(S.me.id);try{Android.copy(S.me.id)}catch(e){}toast('ID copied')}
+function shareId(){const t=`Chat with me on Baatchit! My ID: ${S.me.id}`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{Android.share(t)}catch(e){copyId()}}}
+function homeMenu(){sheet(`<div class="menu">
+  <button onclick="profileSheet()">👤 Profile & my ID</button>
+  <button onclick="newGroupSheet()">👥 New group</button>
+  <button onclick="openChat('${S.me.id}');closeSheet()">🔖 Saved messages</button>
+  <button onclick="themeSheet()">🎨 Theme & wallpaper</button>
+  <button onclick="aboutSheet()">ℹ️ About Baatchit</button></div>`)}
+function profileSheet(){sheet(`<h3>Profile</h3><div style="display:flex;justify-content:center;margin-bottom:12px">${avatar(S.me.name,S.me.id,false,90)}</div>
+  <input id="pName" value="${esc(S.me.name)}" placeholder="Name"><input id="pAbout" value="${esc(S.me.about||'')}" placeholder="About" style="margin-top:8px">
+  <p>Your ID: <b style="color:var(--accent)">${S.me.id}</b></p><button class="chip" onclick="copyId()">Copy ID</button> <button class="chip" onclick="shareId()">Share ID</button>
+  <button class="btn" onclick="S.me.name=$('#pName').value.trim()||S.me.name;S.me.about=$('#pAbout').value;save();Object.keys(conns).forEach(id=>sendTo(id,{t:'hello',name:S.me.name,about:S.me.about}));closeSheet();renderHome()">Save</button>`)}
+function themeSheet(){const walls=['','#1a1033','#0b2b26','#2b1020','#10223b','#f3efe6'];sheet(`<h3>Theme</h3>
+  <button class="btn ${S.settings.theme==='dark'?'':'alt'}" onclick="setTheme('dark')">🌙 Dark</button><button class="btn ${S.settings.theme==='light'?'':'alt'}" onclick="setTheme('light')">☀️ Light</button>
+  <h3 style="margin-top:18px">Chat wallpaper</h3>${walls.map(w=>`<span class="swatch" style="background:${w||'var(--bg)'}" onclick="S.settings.wall='${w}';applyTheme();save()"></span>`).join('')}`)}
+function setTheme(t){S.settings.theme=t;applyTheme();save();themeSheet()}
+function applyTheme(){document.body.classList.toggle('light',S.settings.theme==='light');document.documentElement.style.setProperty('--wall',S.settings.wall||'var(--bg)')}
+function aboutSheet(){sheet(`<h3>Baatchit 💬</h3><p class="sub" style="font-size:14px;line-height:1.6">Peer-to-peer messaging: messages, photos, voice notes and calls go directly between phones, encrypted in transit by WebRTC (DTLS/SRTP). Nothing is stored on a server, and your chats live only on this device.<br><br>Messages to an offline friend wait (🕓) and are delivered the next time you are both online.</p><button class="btn" onclick="closeSheet()">OK</button>`)}
+
+/* ---------- Chat view ---------- */
+function openChat(id){curChat=id;const ch=S.chats[id];ch.unread=0;ttl=ch.ttl||0;updTtl();
+  $('#chat').classList.remove('hidden');$('#home').classList.add('hidden');
+  const self=id===S.me.id;$('#vcBtn').classList.toggle('hidden',self||!!ch.group);$('#acBtn').classList.toggle('hidden',self||!!ch.group);
+  ch.msgs.filter(m=>!m.mine&&!m._readSent).forEach(m=>{m._readSent=true;sendTo(m.from,{t:'ack',id:m.id,s:'r'})});
+  save();renderChat(true);history.pushState({c:1},'')}
+function closeChat(){curChat=null;setReply(null);editing=null;$('#chat').classList.add('hidden');$('#home').classList.remove('hidden');renderHome()}
+window.addEventListener('popstate',()=>{if(!$('#sheet').classList.contains('hidden'))closeSheet();else if(curChat)closeChat()});
+function renderChat(scroll){
+  const ch=S.chats[curChat];if(!ch)return;const self=ch.id===S.me.id;
+  $('#chatAv').innerHTML=self?'<div class="av" style="background:var(--accent);width:40px;height:40px">🔖</div>':avatar(ch.name,ch.id,!ch.group&&online[ch.id],40);
+  $('#chatName').textContent=ch.name;
+  const typing=ch._typing&&Date.now()-ch._typing<3000;
+  $('#chatStatus').textContent=self?'Notes to yourself':typing?(ch.group?ch._typer+' is typing…':'typing…'):ch.group?ch.group.members.map(id=>id===S.me.id?'You':(S.contacts[id]?.nick||S.contacts[id]?.name||id)).join(', '):online[ch.id]?'online':'offline · messages will be delivered when online';
+  const box=$('#msgs');const atBottom=box.scrollHeight-box.scrollTop-box.clientHeight<120;
+  let lastDay='';
+  box.innerHTML=ch.msgs.map(m=>{
+    const day=new Date(m.ts).toDateString();let h='';if(day!==lastDay){lastDay=day;h+=`<div class="day">${fmtD(m.ts).includes(':')?'Today':fmtD(m.ts)}</div>`}
+    if(m.sys)return h+`<div class="day">${esc(m.body)}</div>`;
+    let body;
+    if(m.deleted)body='🚫 This message was deleted';
+    else if(m.once&&!m.mine)body=m.opened?'<div class="once">👁 Opened</div>':`<div class="once" onclick="event.stopPropagation();openOnce('${m.id}')">👁 Tap to view ${m.kind==='image'?'photo':'voice note'} (once)</div>`;
+    else if(m.once&&m.mine)body=`<div class="once">👁 ${m.kind==='image'?'Photo':'Voice'} · ${m.openedByThem?'Opened':'View once'}</div>`;
+    else if(m.kind==='image')body=`<img src="${m.body}" onclick="event.stopPropagation();viewImg('${m.id}')">`;
+    else if(m.kind==='audio')body=`<audio controls src="${m.body}" onclick="event.stopPropagation()"></audio>`;
+    else body=linkify(esc(m.body));
+    const reacts=m.reacts?Object.values(m.reacts).join(''):'';
+    return h+`<div class="m ${m.mine?'me':'them'} ${m.deleted?'del':''}" onclick="msgMenu('${m.id}')">${ch.group&&!m.mine?`<div class="who">${esc(m.name||'')}</div>`:''}${m.reply?`<div class="reply"><b>${esc(m.reply.name)}</b><br>${esc(m.reply.txt)}</div>`:''}${body}
+      <div class="meta">${m.ttl?'⏱':''}${m.starred?'⭐':''}${m.edited?'edited ·':''} ${fmtT(m.ts)} ${tick(m)}</div>${reacts?`<div style="position:absolute;bottom:-12px;${m.mine?'left':'right'}:8px;background:var(--card);border-radius:10px;padding:0 4px;font-size:13px">${reacts}</div>`:''}</div>${reacts?'<div style="height:10px"></div>':''}`}).join('')||'<div class="empty">No messages here yet.<br>Messages are end-to-end peer-to-peer 🔒</div>';
+  if(scroll||atBottom)box.scrollTop=box.scrollHeight;
+}
+function linkify(t){return t.replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank" style="color:var(--read)">$1</a>')}
+function findMsg(id){return S.chats[curChat].msgs.find(m=>m.id===id)}
+function msgMenu(id){const m=findMsg(id);if(!m||m.deleted||m.sys)return;
+  const ch=S.chats[curChat];
+  sheet(`<div style="display:flex;justify-content:space-around;font-size:28px;margin-bottom:10px">${['❤️','😂','👍','😮','😢','🙏'].map(e=>`<button onclick="react('${id}','${e}')">${e}</button>`).join('')}</div><div class="menu">
+  <button onclick="setReply('${id}');closeSheet()">↩️ Reply</button>
+  ${m.kind==='text'?`<button onclick="copyTxt('${id}')">📋 Copy</button>`:''}
+  <button onclick="forwardSheet('${id}')">↪️ Forward</button>
+  <button onclick="star('${id}')">${m.starred?'☆ Unstar':'⭐ Star'}</button>
+  ${m.mine&&m.kind==='text'?`<button onclick="editMsg('${id}')">✏️ Edit</button>`:''}
+  <button onclick="delMsg('${id}',false)">🗑 Delete for me</button>
+  ${m.mine&&ch.id!==S.me.id?`<button onclick="delMsg('${id}',true)" style="color:#e5484d">🗑 Delete for everyone</button>`:''}</div>`)}
+function react(id,e){const m=findMsg(id);m.reacts=m.reacts||{};m.reacts[S.me.id]=e;members(S.chats[curChat]).forEach(p=>sendTo(p,{t:'react',id,e}));save();closeSheet();renderChat()}
+function copyTxt(id){const t=findMsg(id).body;navigator.clipboard?.writeText(t);try{Android.copy(t)}catch(e){}toast('Copied');closeSheet()}
+function star(id){const m=findMsg(id);m.starred=!m.starred;save();closeSheet();renderChat()}
+function editMsg(id){editing=id;$('#msgIn').value=findMsg(id).body;$('#msgIn').focus();updSend();closeSheet();toast('Editing message')}
+function delMsg(id,all){const ch=S.chats[curChat];if(all){const m=findMsg(id);m.deleted=true;m.body='';m.kind='text';members(ch).forEach(p=>sendTo(p,{t:'del',id}))}else ch.msgs=ch.msgs.filter(m=>m.id!==id);save();closeSheet();renderChat()}
+function setReply(id){replyTo=id?findMsg(id):null;$('#replyBar').classList.toggle('hidden',!replyTo);if(replyTo)$('#replyTxt').innerHTML=`<b style="color:var(--accent)">${replyTo.mine?'You':esc(replyTo.name||'')}</b><br>${replyTo.kind==='text'?esc(replyTo.body.slice(0,80)):'📎 '+replyTo.kind}`}
+function forwardSheet(id){const m=findMsg(id);const cs=Object.values(S.chats).filter(c=>c.id!==curChat);
+  sheet(`<h3>Forward to…</h3>${cs.map(c=>`<div class="row" onclick="doForward('${id}','${c.id}')">${avatar(c.name,c.id)}<span class="grow">${esc(c.name)}</span></div>`).join('')||'<p class="sub">No other chats</p>'}`)}
+function doForward(id,to){const m=findMsg(id);const back=curChat;curChat=to;pushMsg(m.kind,m.body,{fwd:true});curChat=back;closeSheet();toast('Forwarded');renderChat()}
+function openOnce(id){const m=findMsg(id);if(m.opened)return;
+  sheet(m.kind==='image'?`<img src="${m.body}" style="width:100%;border-radius:12px"><button class="btn" onclick="closeSheet()">Close (photo will be gone)</button>`:`<audio controls autoplay src="${m.body}" style="width:100%"></audio><button class="btn" onclick="closeSheet()">Close</button>`);
+  m.opened=true;m.body='';sendTo(m.from,{t:'opened',id});save();renderChat()}
+function viewImg(id){sheet(`<img src="${findMsg(id).body}" style="width:100%;border-radius:12px"><button class="btn alt" onclick="closeSheet()">Close</button>`)}
+function chatMenu(){const ch=S.chats[curChat];sheet(`<div class="menu">
+  <button onclick="chatInfo()">ℹ️ ${ch.group?'Group':'Contact'} info</button>
+  <button onclick="S.chats[curChat].pinned=!S.chats[curChat].pinned;save();closeSheet();toast('Done')">📌 ${ch.pinned?'Unpin':'Pin'} chat</button>
+  <button onclick="S.chats[curChat].muted=!S.chats[curChat].muted;save();closeSheet();toast('Done')">🔕 ${ch.muted?'Unmute':'Mute'}</button>
+  <button onclick="starredSheet()">⭐ Starred messages</button>
+  <button onclick="themeSheet()">🎨 Wallpaper</button>
+  <button onclick="S.chats[curChat].msgs=[];save();closeSheet();renderChat()" style="color:#e5484d">🧹 Clear chat</button></div>`)}
+function starredSheet(){const ms=S.chats[curChat].msgs.filter(m=>m.starred);sheet(`<h3>Starred</h3>${ms.map(m=>`<div class="row"><div class="grow">${m.kind==='text'?esc(m.body):'📎 '+m.kind}<div class="sub">${fmtD(m.ts)}</div></div></div>`).join('')||'<p class="sub">Nothing starred</p>'}`)}
+function chatInfo(){const ch=S.chats[curChat];if(ch.id===S.me.id)return;
+  if(ch.group)sheet(`<h3>${esc(ch.name)}</h3><p class="sub">${ch.group.members.length} members</p>${ch.group.members.map(id=>`<div class="row">${avatar(S.contacts[id]?.name||(id===S.me.id?S.me.name:id),id)}<span class="grow">${id===S.me.id?'You':esc(S.contacts[id]?.nick||S.contacts[id]?.name||id)}</span>${id===ch.group.admin?'<small class="sub">admin</small>':''}</div>`).join('')}`);
+  else{const c=S.contacts[ch.id]||{};sheet(`<div style="display:flex;justify-content:center">${avatar(ch.name,ch.id,false,90)}</div><h3 style="text-align:center;margin-top:10px">${esc(ch.name)}</h3><p class="sub" style="text-align:center">${esc(c.about||'')}<br>ID: ${ch.id}</p>
+   <input id="nick" placeholder="Rename contact" value="${esc(c.nick||'')}"><button class="btn" onclick="S.contacts['${ch.id}'].nick=$('#nick').value.trim();S.chats['${ch.id}'].name=$('#nick').value.trim()||S.contacts['${ch.id}'].name;save();closeSheet();renderChat()">Save</button>
+   <button class="btn alt" onclick="startCall(false)">📞 Voice call</button><button class="btn alt" onclick="startCall(true)">📹 Video call</button>`)}}
+function pickEmoji(){const E='😀😂🥹😍😘😎🤔😴😭😡👍👎🙏👏🙌💪🔥✨🎉❤️💔💯✅❌👀🤝🥳😇🤣😅😜🤗🤩😬🙄😱🤯🫶💬📞🎂🌹☕🍕🏏🇮🇳'.match(/\p{Extended_Pictographic}(️)?|\p{Regional_Indicator}{2}/gu);
+  sheet(`<div style="display:flex;flex-wrap:wrap;gap:6px;font-size:30px">${E.map(e=>`<button onclick="$('#msgIn').value+='${e}';updSend()">${e}</button>`).join('')}</div>`)}
+
+/* ---------- Stories ---------- */
+function newStory(){sheet(`<h3>New story</h3><p class="sub">Your friends can see it for 24 hours.</p>
+  <textarea id="stTxt" rows="3" placeholder="Type a status…"></textarea><button class="btn" onclick="postTextStory()">Post text story</button>
+  <button class="btn alt" onclick="$('#storyIn').click()">📷 Post photo story</button>`)}
+function addStory(s){S.stories.push(s);save();Object.keys(conns).forEach(id=>sendTo(id,{t:'story',s:stripS(s)}));closeSheet();renderHome();toast('Story posted')}
+const stripS=({seen,...r})=>r;
+function postTextStory(){const t=$('#stTxt').value.trim();if(!t)return;addStory({id:uid(),from:S.me.id,name:S.me.name,kind:'text',body:t,bg:COLORS[Math.floor(Math.random()*COLORS.length)],ts:Date.now()})}
+async function postPhotoStory(inp){const f=inp.files[0];inp.value='';if(!f)return;const cap=prompt('Caption (optional)')||'';addStory({id:uid(),from:S.me.id,name:S.me.name,kind:'image',body:await compress(f,1080),cap,ts:Date.now()})}
+function shareStories(peerId){S.stories.filter(s=>s.from===S.me.id).forEach(s=>sendTo(peerId,{t:'story',s:stripS(s)}))}
+let sq=[],si=0,sTimer;
+function viewStories(id){sq=S.stories.filter(s=>s.from===id).sort((a,b)=>a.ts-b.ts);si=0;if(!sq.length)return;$('#storyView').classList.remove('hidden');showStory()}
+function showStory(){clearTimeout(sTimer);const s=sq[si];if(!s){$('#storyView').classList.add('hidden');renderHome();return}
+  s.seen=true;save();const c=s.from===S.me.id?S.me:S.contacts[s.from]||{};
+  $('#storyAv').innerHTML=avatar(c.name,s.from,false,40);$('#storyName').textContent=s.from===S.me.id?'My story':(c.nick||c.name||s.name);$('#storyTime').textContent=fmtD(s.ts);
+  $('#storyBody').style.background=s.kind==='text'?s.bg:'#000';
+  $('#storyBody').innerHTML=s.kind==='text'?esc(s.body):`<div><img src="${s.body}"><div style="font-size:16px;margin-top:10px">${esc(s.cap||'')}</div></div>`;
+  const p=$('#storyProg');p.style.transition='none';p.style.width='0';requestAnimationFrame(()=>{p.style.transition='width 5s linear';p.style.width='100%'});
+  sTimer=setTimeout(nextStory,5000)}
+function nextStory(){si++;showStory()}
+
+/* ---------- Calls ---------- */
+let call=null,localStream=null,callRec=null,callTick,facing='user';
+function pickForCall(){const cs=Object.values(S.contacts);sheet(`<h3>Start a call</h3>${cs.map(c=>`<div class="row">${avatar(c.nick||c.name,c.id,online[c.id])}<span class="grow">${esc(c.nick||c.name)}</span><button class="ib" onclick="closeSheet();callPeer('${c.id}',false)">📞</button><button class="ib" onclick="closeSheet();callPeer('${c.id}',true)">📹</button></div>`).join('')||'<p class="sub">Add friends first</p>'}`)}
+function startCall(video){closeSheet();callPeer(curChat,video)}
+async function getMedia(video){return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:video?{facingMode:facing}:false})}
+async function callPeer(id,video){
+  if(call)return toast('Already in a call');
+  if(!peer||!peer.open)return toast('You are offline');
+  try{localStream=await getMedia(video)}catch(e){return toast('Camera/mic permission needed')}
+  const c=S.contacts[id];
+  call=peer.call(id,localStream,{metadata:{video,name:S.me.name}});
+  callRec={peer:id,video,out:true,ts:Date.now(),missed:true};
+  showCall(c?.nick||c?.name||id,id,video,'Ringing…',[{i:'🔇',f:'toggleMute(this)'},...(video?[{i:'🔄',f:'flipCam()'},{i:'📷',f:'toggleCam(this)'}]:[{i:'🔊',f:'toggleSpeaker(this)'}]),{i:'📵',c:'red',f:'hangup()'}]);
+  wireCall(call,video);
+  setTimeout(()=>{if(call&&!callRec.dur&&callRec.missed&&!callRec._ans){toast('No answer');hangup()}},45000);
+}
+function onIncomingCall(inc){
+  if(call){inc.close();return}
+  const id=inc.peer,video=!!inc.metadata?.video,c=S.contacts[id]||(S.contacts[id]={id,name:inc.metadata?.name||id});
+  call=inc;callRec={peer:id,video,out:false,ts:Date.now(),missed:true};
+  try{Android.ring(c.nick||c.name,video)}catch(e){}
+  ringtone(true);
+  showCall(c.nick||c.name,id,video,`Incoming ${video?'video':'voice'} call…`,[{i:'📵',c:'red',f:'hangup()'},{i:video?'📹':'📞',c:'green',f:'answer()'}]);
+  inc.on('close',()=>endUI());
+}
+async function answer(){ringtone(false);const v=callRec.video;
+  try{localStream=await getMedia(v)}catch(e){toast('Camera/mic permission needed');return hangup()}
+  call.answer(localStream);wireCall(call,v);
+  $('#callBtns').innerHTML=btns([{i:'🔇',f:'toggleMute(this)'},...(v?[{i:'🔄',f:'flipCam()'},{i:'📷',f:'toggleCam(this)'}]:[{i:'🔊',f:'toggleSpeaker(this)'}]),{i:'📵',c:'red',f:'hangup()'}]);
+}
+function wireCall(c,video){
+  if(video&&localStream){$('#localV').srcObject=localStream;$('#localV').classList.remove('hidden')}
+  c.on('stream',rs=>{callRec._ans=true;callRec.missed=false;callRec.start=Date.now();
+    if(video){$('#remoteV').srcObject=rs;$('#remoteV').classList.remove('hidden');$('#callInfo').style.opacity=.0}
+    else $('#remoteA').srcObject=rs;
+    clearInterval(callTick);callTick=setInterval(()=>{$('#callState').textContent=fmtDur(Math.floor((Date.now()-callRec.start)/1000));if(video){$('#callInfo').style.opacity=1;$('#callInfo').style.marginTop='4vh'}},1000)});
+  c.on('close',endUI);c.on('error',endUI);
+}
+function btns(a){return a.map(b=>`<button class="cb ${b.c||''}" onclick="${b.f}">${b.i}</button>`).join('')}
+function showCall(name,id,video,state,b){$('#callAv').innerHTML=avatar(name,id,false,110);$('#callName').textContent=name;$('#callState').textContent=state;$('#callBtns').innerHTML=btns(b);$('#callInfo').style.opacity=1;$('#callInfo').style.marginTop='18vh';$('#callView').classList.remove('hidden')}
+function hangup(){try{call&&call.close()}catch(e){}endUI()}
+function endUI(){if(!call&&$('#callView').classList.contains('hidden'))return;ringtone(false);clearInterval(callTick);
+  if(callRec){if(callRec.start)callRec.dur=Math.floor((Date.now()-callRec.start)/1000);delete callRec.start;delete callRec._ans;S.calls.push(callRec);if(S.calls.length>200)S.calls.shift();save()}
+  callRec=null;call=null;localStream&&localStream.getTracks().forEach(t=>t.stop());localStream=null;
+  ['#remoteV','#localV'].forEach(s=>{$(s).srcObject=null;$(s).classList.add('hidden')});$('#remoteA').srcObject=null;
+  $('#callView').classList.add('hidden');try{Android.stopRing()}catch(e){}renderHome()}
+function toggleMute(b){const t=localStream?.getAudioTracks()[0];if(!t)return;t.enabled=!t.enabled;b.classList.toggle('off',!t.enabled)}
+function toggleCam(b){const t=localStream?.getVideoTracks()[0];if(!t)return;t.enabled=!t.enabled;b.classList.toggle('off',!t.enabled)}
+function toggleSpeaker(b){b.classList.toggle('off');try{Android.speaker(b.classList.contains('off'))}catch(e){}}
+async function flipCam(){facing=facing==='user'?'environment':'user';try{const ns=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing}});const nt=ns.getVideoTracks()[0];
+  const sender=call.peerConnection.getSenders().find(s=>s.track&&s.track.kind==='video');await sender.replaceTrack(nt);localStream.getVideoTracks().forEach(t=>{t.stop();localStream.removeTrack(t)});localStream.addTrack(nt);$('#localV').srcObject=localStream}catch(e){toast('Could not switch camera')}}
+let ringCtx,ringInt;function ringtone(on){try{if(on){ringCtx=new AudioContext();ringInt=setInterval(()=>{const o=ringCtx.createOscillator(),g=ringCtx.createGain();o.frequency.value=660;o.connect(g);g.connect(ringCtx.destination);g.gain.setValueAtTime(.2,ringCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ringCtx.currentTime+.8);o.start();o.stop(ringCtx.currentTime+.8)},1200)}else{clearInterval(ringInt);ringCtx&&ringCtx.close();ringCtx=null}}catch(e){}}
+
+/* ---------- Boot ---------- */
+function finishOnb(){const n=$('#onbName').value.trim();if(!n)return toast('Enter your name');
+  S.me={id:'bc-'+Math.random().toString(36).slice(2,8),name:n,about:'Hey there! I am on Baatchit.'};save();start()}
+function start(){$('#onb').classList.add('hidden');$('#home').classList.remove('hidden');applyTheme();renderHome();
+  if(typeof Peer==='undefined'){$('#net').textContent='no internet';toast('Connect to the internet to chat');setTimeout(()=>location.reload(),8000);return}
+  initPeer()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&curChat)openChat(curChat)});
+(async()=>{await IDB.open();const st=await IDB.get('state');if(st)S=Object.assign(S,st);
+  for(const c of Object.values(S.chats))for(const m of c.msgs)delete m._readSent;
+  if(S.me)start();else $('#onb').classList.remove('hidden')})();
+</script>
+</body>
+</html>
