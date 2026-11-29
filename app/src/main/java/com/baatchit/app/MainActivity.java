@@ -195,6 +195,21 @@ public class MainActivity extends Activity {
             if (v != null && Build.VERSION.SDK_INT >= 26)
                 v.vibrate(VibrationEffect.createWaveform(new long[]{0, 200, 100, 200, 100, 450}, -1));
         }
+        @JavascriptInterface public void statusBar(final String color, final boolean light) {
+            runOnUiThread(() -> {
+                try {
+                    int c = android.graphics.Color.parseColor(color);
+                    getWindow().setStatusBarColor(c);
+                    getWindow().setNavigationBarColor(c);
+                    if (Build.VERSION.SDK_INT >= 23) {
+                        int f = web.getSystemUiVisibility();
+                        f = light ? (f | android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR) : (f & ~android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+                        if (Build.VERSION.SDK_INT >= 26) f = light ? (f | android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR) : (f & ~android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+                        web.setSystemUiVisibility(f);
+                    }
+                } catch (Exception ignored) {}
+            });
+        }
         @JavascriptInterface public void speaker(boolean on) {
             AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
             am.setMode(AudioManager.MODE_IN_COMMUNICATION);
